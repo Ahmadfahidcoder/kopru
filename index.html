@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Köprü · جسر</title>
+<meta name="claude:search" content="A free app for learning colloquial Turkish (for Arabic speakers) and Modern Standard Arabic (for Turkish speakers) from zero. Learners pick their language and level, then go through levels of letters, words, sentences, grammar and dialogues, each card with a picture, spoken audio, pronunciation and a word-by-word literal translation, followed by a quiz. Includes a literal translator. Similar to Duolingo-style language courses.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#173f8a">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  warm, patient teacher; short clear words
+   IDEA   an Iznik-tile exercise book: cobalt cover, turquoise tiles, one red seal for success
+   PICTURE the lesson card itself: a big picture, the word, its sound, and the word-by-word gloss
+   COLOUR cobalt #173f8a leads, turquoise #1a9e9a supports, tulip red #d7263d accent
+   TYPE   Rubik for interface and Turkish, Noto Naskh Arabic for Arabic text; LAYOUT one calm column, max 720px */
+:root{--bg:#ffffff;--ink:#14213d;--mut:#5b6782;--card:#f1f5fb;--line:#d9e2f0;--blue:#173f8a;--teal:#1a9e9a;--red:#d7263d;--gold:#e9b949;--ok:#178a52;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1322;--ink:#e9eefb;--mut:#9aa7c4;--card:#16203a;--line:#27345a;--blue:#2a5bc4;--ok:#3cc27f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1322;--ink:#e9eefb;--mut:#9aa7c4;--card:#16203a;--line:#27345a;--blue:#2a5bc4;--ok:#3cc27f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+.ar{font-family:"Noto Naskh Arabic",Rubik,serif}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0;background:none}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:18px max(4vw,16px)}
+.mut{color:var(--mut)}.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'%3E%3Cpath d='M28 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 0l10 10M56 0L46 10M0 56l10-10M56 56L46 46'/%3E%3C/g%3E%3C/svg%3E");color:#fff}
+.top .wrap{padding-block:16px 18px}
+.brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:26px;line-height:1.1}
+.brand .ar{font-size:24px;color:#9fe6e2}
+.sub{opacity:.85;font-size:15px;margin-top:4px}
+.prog{height:10px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:12px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.hero{min-height:52vh;display:grid;place-items:center;text-align:center}
+.hero h1{font-size:clamp(40px,9vw,58px);margin:0;line-height:1.05}
+.hero h1 .ar{color:#9fe6e2;display:block}
+.hero p{margin:10px 0 0;opacity:.9;font-size:17px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;background:var(--blue);color:#fff;font-weight:700;font-size:17px}
+.btn.teal{background:var(--teal)}.btn.red{background:var(--red)}
+.ghost{width:100%;padding:12px 16px;border:2px solid var(--line);font-weight:500}
+.choice{display:block;width:100%;text-align:start;padding:16px 18px;margin:10px 0;background:var(--card);border:2px solid var(--line);font-size:17px;font-weight:500}
+.choice b{display:block;font-size:19px}
+.choice:hover{border-color:var(--teal)}
+h2{font-size:24px;line-height:1.2;margin:8px 0 14px}
+</style>
+<style>
+.lvl{margin:22px 0}
+.lvl h3{display:flex;justify-content:space-between;gap:10px;font-size:18px;margin:0 0 8px;padding-bottom:6px;border-bottom:3px solid var(--teal)}
+.lvl h3 small{color:var(--mut);font-weight:500;font-size:14px;white-space:nowrap}
+.les{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin:8px 0;background:var(--card);border:2px solid var(--line);text-align:start}
+.les .ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff}
+.les.done .ic{background:var(--ok)}.les.lock{opacity:.55}.les.lock .ic{background:var(--mut)}
+.les span{flex:1;font-weight:500}.les em{font-style:normal;color:var(--mut);font-size:14px}
+.soon{padding:12px 14px;border:2px dashed var(--line);border-radius:14px;color:var(--mut)}
+</style>
+<style>
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 18px;text-align:center}
+.pic{font-size:88px;line-height:1.15;height:110px;display:grid;place-items:center}
+.pic.txt{font-family:"Noto Naskh Arabic",serif;font-size:72px;color:var(--teal)}
+.big{font-size:clamp(30px,8vw,44px);font-weight:700;line-height:1.25;margin:6px 0 2px;overflow-wrap:anywhere}
+.big.ar{font-size:clamp(34px,9vw,50px);line-height:1.6}
+.pron{color:var(--teal);font-size:18px;font-weight:500}
+.pron small{color:var(--mut);font-weight:400;font-size:14px}
+.gloss{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px}
+.chip{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;min-width:56px}
+.chip b{display:block;font-size:18px}.chip b.ar{font-size:22px}
+.chip span{display:block;color:var(--red);font-size:15px}
+.mean{font-size:20px;font-weight:700;margin-top:10px}
+.note{margin-top:10px;font-size:15px;color:var(--mut);background:var(--bg);border-radius:12px;padding:8px 12px}
+.acts{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.ib{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:var(--blue);color:#fff;font-weight:500}
+.ib.t{background:var(--teal)}.ib.r{background:var(--red)}.ib.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.ib svg{width:20px;height:20px}
+.heard{margin-top:10px;font-size:15px}
+.pager{display:flex;align-items:center;gap:10px;margin-top:14px}
+.pager button{flex:1}.pager .cnt{flex:none;color:var(--mut);font-size:15px}
+.qbar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}.qbar i{display:block;height:100%;background:var(--teal)}
+.opt{display:block;width:100%;padding:14px;margin:8px 0;background:var(--bg);border:2px solid var(--line);font-size:19px;font-weight:500}
+.opt.ar{font-size:23px}.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
+.fb{font-weight:700;margin:6px 0 10px;min-height:26px}.fb.g{color:var(--ok)}.fb.b{color:var(--red)}
+.seal{width:150px;height:150px;margin:10px auto;border-radius:50%;display:grid;place-items:center;font-size:44px;font-weight:800;color:#fff;background:var(--red);box-shadow:0 0 0 8px color-mix(in srgb,var(--red) 25%,transparent)}
+.seal.ok{background:var(--ok);box-shadow:0 0 0 8px color-mix(in srgb,var(--ok) 25%,transparent)}
+</style>
+<style>
+textarea{width:100%;min-height:110px;font:inherit;font-size:18px;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.trrow{display:flex;gap:10px;align-items:center;margin:10px 0}.trrow .btn{flex:1}.trrow .ghost{width:auto;flex:none}
+.box{background:var(--card);border-radius:16px;padding:14px;margin:8px 0}
+.nav{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;padding:6px max(env(safe-area-inset-left),8px) max(env(safe-area-inset-bottom),6px);z-index:5}
+.nav button{flex:1;max-width:200px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:var(--mut);padding:6px}
+.nav button svg{width:24px;height:24px}.nav button.on{color:var(--blue);font-weight:700}
+#toast{position:fixed;inset:auto 16px 92px 16px;max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:15px;z-index:9;opacity:0;pointer-events:none;transition:opacity .3s}
+#toast.on{opacity:1}
+.set p{margin:6px 0 14px}
+</style>
+<main id="app"><div class="top"><div class="wrap hero"><div><h1>Köprü <span class="ar">جسر</span></h1><p>عربي ⇄ Türkçe</p></div></div></div></main>
+<nav class="nav hide" id="nav"></nav>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='kopru.v1';
+let S={dir:null,level:null,done:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let V={view:S.dir?(S.level==null?'level':'home'):'welcome'};
+
+/* ---------- interface text ---------- */
+const T={
+ar:{tag:'تعلّم التركية المحكية خطوة خطوة',lvQ:'ما مستواك في اللغة التركية؟',
+lvO:[['من الصفر','ما بعرف ولا شي'],['أعرف شوي','الحروف وكم كلمة'],['أفهم جمل قصيرة','بفهم بس ما بحكي منيح'],['أحكي شوي','بدي أقوّي حالي']],
+test:'مش متأكد؟ اعمل اختبار قصير (٥ أسئلة)',testQ:'شو معنى هالكلمة أو الجملة؟',
+levels:['المستوى ٠ · الحروف والأصوات','المستوى ١ · كلمات أساسية','المستوى ٢ · جمل قصيرة','المستوى ٣ · قواعد بسيطة','المستوى ٤ · محادثات يومية','المستوى ٥ · متقدّم'],
+soon:'دروس هذا المستوى رح تنضاف قريباً',aiIntro:'اختار موضوع، والذكاء الاصطناعي بيجهّز لك ٨ مصطلحات قوية مع النطق والترجمة الحرفية ومثال.',aiTopics:['العمل والتجارة','الدين','السياسة والأخبار','العامية والأمثال الشعبية','الطب والصحة','القانون والمعاملات الرسمية','السفر والمطار','المشاعر والعلاقات'],aiOwn:'أو اكتب موضوعك…',aiGo:'جهّز الدرس',aiWait:'عم يجهّز الدرس… (ثواني)',aiErr:'ما زبط، جرّب مرة ثانية',aiNo:'هالمستوى بيحتاج مفتاح الذكاء الاصطناعي (Gemini). حطّه من الإعدادات.',ex:'مثال:',hard:'شرح المصطلحات الصعبة',done:'خلصت',open:'ابدأ',lock:'مقفول',of:'من',lessons:'درس',
+prev:'السابق',next:'التالي',listen:'استمع',slow:'ببطء',say:'انطقها أنت',startQ:'ابدأ الاختبار',
+qLetter:'شو الحرف الناقص؟',qMean:'شو معناها؟',right:'أحسنت!',wrong:'الجواب الصح:',finish:'شوف النتيجة',
+pass:'نجحت! انفتح الدرس اللي بعده',fail:'لازم ٧٠٪ عشان تنجح. راجع الدرس وجرّب مرة ثانية',retry:'أعد الاختبار',review:'راجع الدرس',toHome:'رجوع للدروس',
+nav:['الدروس','المترجم','الإعدادات'],
+trT:'ترجمة حرفية كلمة بكلمة',trPh:'اكتب جملة بالتركي…',trPh2:'اكتب جملة بالعربي…',trGo:'ترجم',swap:'اعكس',lit:'الترجمة الحرفية',meaning:'المعنى',
+wait:'عم ترجم…',ai:'ترجمة بالذكاء الاصطناعي، ممكن يكون فيها غلط بسيط.',dicNote:'الترجمة من قاموس التطبيق (؟ = كلمة مش موجودة فيه).',gt:'افتح الجملة كاملة في ترجمة Google',
+pronL:'تُلفظ:',heard:'سمعتك تقول:',good:'نطق ممتاز!',close:'قريب، جرّب مرة ثانية',
+noVoice:'جهازك ما فيه صوت تركي. من إعدادات الجوال ← تحويل النص إلى كلام ← نزّل اللغة التركية.',
+setT:'الإعدادات',chDir:'غيّر اللغة',chLv:'أعد سؤال المستوى',reset:'امسح كل التقدّم',sure:'متأكد؟ اضغط مرة ثانية للمسح',cleared:'انمسح التقدّم',
+keyT:'مفتاح الذكاء الاصطناعي (Gemini)',keyH:'مجاني من aistudio.google.com — بينحفظ على هالجهاز بس.',keySave:'احفظ المفتاح',keyOk:'انحفظ المفتاح',keyBuilt:'التطبيق فيه مفتاح جاهز، ما بتحتاج تحط شي.',noMic:'المايكروفون مش مدعوم بهالمتصفح. جرّب Chrome.',instI:'على الآيفون: افتح الرابط من Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية».',inst:'تثبيت التطبيق',instA:'على الأندرويد: افتح الرابط من Chrome ← القائمة ⋮ ← «إضافة إلى الشاشة الرئيسية».',instP:'على الكمبيوتر: افتح الرابط من Chrome أو Edge ← زر التثبيت جنب العنوان، أو القائمة ← «تثبيت».',
+start:'خلّينا نبلّش'},
+tr:{tag:'Adım adım Fasih Arapça öğren',lvQ:'Arapça seviyen nedir?',
+lvO:[['Sıfırdan','Hiç bilmiyorum'],['Biraz','Harfleri ve birkaç kelimeyi biliyorum'],['Kısa cümleler','Anlıyorum ama konuşamıyorum'],['Biraz konuşuyorum','Kendimi geliştirmek istiyorum']],
+test:'Emin değil misin? Kısa test yap (5 soru)',testQ:'Bu kelime ya da cümle ne demek?',
+levels:['Seviye 0 · Harfler ve sesler','Seviye 1 · Temel kelimeler','Seviye 2 · Kısa cümleler','Seviye 3 · Basit dilbilgisi','Seviye 4 · Günlük konuşmalar','Seviye 5 · İleri'],
+soon:'Bu seviyenin dersleri yakında eklenecek',aiIntro:'Bir konu seç; yapay zekâ telaffuz, kelime kelime çeviri ve örnekle 8 ileri seviye terim hazırlasın.',aiTopics:['İş ve ticaret','Din','Siyaset ve haberler','Atasözleri ve deyimler','Tıp ve sağlık','Hukuk ve resmi işler','Seyahat ve havalimanı','Duygular ve ilişkiler'],aiOwn:'Ya da kendi konunu yaz…',aiGo:'Dersi hazırla',aiWait:'Ders hazırlanıyor… (birkaç saniye)',aiErr:'Olmadı, tekrar dene',aiNo:'Bu seviye yapay zekâ (Gemini) anahtarı gerektirir. Ayarlardan ekle.',ex:'Örnek:',hard:'Zor terimlerin açıklaması',done:'Bitti',open:'Başla',lock:'Kilitli',of:'/',lessons:'ders',
+prev:'Önceki',next:'Sonraki',listen:'Dinle',slow:'Yavaş',say:'Sen söyle',startQ:'Teste başla',
+qLetter:'Eksik harf hangisi?',qMean:'Anlamı ne?',right:'Aferin!',wrong:'Doğru cevap:',finish:'Sonucu gör',
+pass:'Geçtin! Sonraki ders açıldı',fail:'Geçmek için %70 gerekiyor. Dersi tekrar et ve yeniden dene',retry:'Testi tekrarla',review:'Dersi tekrar et',toHome:'Derslere dön',
+nav:['Dersler','Çevirmen','Ayarlar'],
+trT:'Kelime kelime çeviri',trPh:'Türkçe bir cümle yaz…',trPh2:'Arapça bir cümle yaz…',trGo:'Çevir',swap:'Ters çevir',lit:'Kelime kelime',meaning:'Anlamı',
+wait:'Çevriliyor…',ai:'Yapay zekâ çevirisi; küçük hatalar olabilir.',dicNote:'Uygulama sözlüğünden (? = sözlükte yok).',gt:'Cümlenin tamamını Google Çeviri’de aç',
+pronL:'Okunuşu:',heard:'Duyduğum:',good:'Harika telaffuz!',close:'Yakın, tekrar dene',
+noVoice:'Cihazında Arapça ses yok. Ayarlar → Metin okuma → Arapça dil paketini indir.',
+setT:'Ayarlar',chDir:'Dili değiştir',chLv:'Seviye sorusunu tekrarla',reset:'Tüm ilerlemeyi sıfırla',sure:'Emin misin? Silmek için tekrar bas',cleared:'İlerleme silindi',
+keyT:'Yapay zekâ anahtarı (Gemini)',keyH:'aistudio.google.com’dan ücretsiz — yalnızca bu cihazda saklanır.',keySave:'Anahtarı kaydet',keyOk:'Anahtar kaydedildi',keyBuilt:'Uygulamada hazır bir anahtar var, bir şey girmene gerek yok.',noMic:'Bu tarayıcı mikrofonu desteklemiyor. Chrome’u dene.',instI:'iPhone: bağlantıyı Safari’de aç → Paylaş düğmesi → «Ana Ekrana Ekle».',inst:'Uygulamayı yükle',instA:'Android: bağlantıyı Chrome’da aç → menü ⋮ → «Ana ekrana ekle».',instP:'Bilgisayar: bağlantıyı Chrome ya da Edge’de aç → adres çubuğundaki yükle düğmesi veya menü → «Yükle».',
+start:'Hadi başlayalım'}};
+const ui=()=>S.dir==='ar'?'tr':'ar';
+const L=k=>T[ui()][k];
+const dl=l=>l==='ar'?'rtl':'ltr';
+const sp=(l,t,c='')=>`<span lang="${l}" dir="${dl(l)}" class="${c} ${l==='ar'?'ar':''}">${esc(t)}</span>`;
+
+/* ---------- content ---------- */
+// Turkish letters for Arabic speakers: letter, sound, example, meaning, picture, example pronounced in Arabic letters
+const TRL=[
+['A a','آ — مثل الفتحة','araba','سيارة','🚗','أَرَابَا'],['B b','ب','balık','سمكة','🐟','بَالِك'],['C c','ج','ceket','جاكيت','🧥','جِكِت'],
+['Ç ç','تْش','çay','شاي','🍵','تْشَاي'],['D d','د','dondurma','بوظة (آيس كريم)','🍦','دُونْدُورْمَا'],['E e','إِ — مثل الياء الممالة في «بيت» بالعامية','elma','تفاحة','🍎','إِلْمَا'],
+['F f','ف','fil','فيل','🐘','فِيل'],['G g','گ — مثل الجيم المصرية','göz','عين','👁️','گُوز'],['Ğ ğ','ما بتنلفظ، بتمدّ الحرف اللي قبلها','dağ','جبل','⛰️','دَاا'],
+['H h','هـ','hediye','هدية','🎁','هِدِيَه'],['I ı','صوت بين الكسرة والضمة (بدون نقطة)','ıspanak','سبانخ','🥬','إِسْپَانَاك'],['İ i','إي — كسرة واضحة (مع نقطة)','inek','بقرة','🐄','إِنِك'],
+['J j','ژ — جيم خفيفة مثل الشامية','plaj','شاطئ','🏖️','پْلَاژ'],['K k','ك','kedi','قطة','🐱','كِدِي'],['L l','ل','limon','ليمون','🍋','لِيمُون'],
+['M m','م','muz','موز','🍌','مُوز'],['N n','ن','nane','نعناع','🌿','نَانِه'],['O o','أُو — ضمة مفتوحة قصيرة','okul','مدرسة','🏫','أُوكُول'],
+['Ö ö','قول «إي» وشفايفك مدوّرة','ördek','بطة','🦆','أُورْدِك'],['P p','پ — باء قوية','peynir','جبنة','🧀','پَيْنِير'],['R r','ر','resim','صورة / رسمة','🖼️','رِسِيم'],
+['S s','س','su','ماء','💧','سُو'],['Ş ş','ش','şapka','قبعة','👒','شَاپْكَا'],['T t','ت','top','كرة','⚽','تُوپ'],
+['U u','أُو — ضمة','uçak','طائرة','✈️','أُوتْشَاك'],['Ü ü','قول «إي» وشفايفك مضمومة كأنك بتصفّر','üzüm','عنب','🍇','أُوزُوم'],['V v','ڤ','vapur','عبّارة (سفينة)','⛴️','ڤَاپُور'],
+['Y y','ي','yumurta','بيضة','🥚','يُومُورْتَا'],['Z z','ز','zürafa','زرافة','🦒','زُورَافَا']];
+// Arabic letters for Turkish speakers: letter, name, sound, example, meaning, picture, reading
+const ARL=[
+['ا','elif','uzun a (â)','أَسَد','aslan','🦁','asad'],['ب','be','b','بَاب','kapı','🚪','bâb'],['ت','te','t','تُفَّاح','elma','🍎','tuffâh'],
+['ث','se','peltek s (İng. think)','ثَعْلَب','tilki','🦊',"sa'lab"],['ج','cim','c','جَمَل','deve','🐫','camal'],['ح','ha','boğazdan sert h','حِصَان','at','🐴','hisân'],
+['خ','hı','kalın h (Alm. Bach)','خُبْز','ekmek','🍞','hubz'],['د','dal','d','دَجَاجَة','tavuk','🐔','dacâca'],['ذ','zel','peltek z (İng. this)','ذَهَب','altın','🥇','zahab'],
+['ر','ra','r','رَجُل','adam','👨','racul'],['ز','ze','z','زَرَافَة','zürafa','🦒','zarâfa'],['س','sin','s','سَمَكَة','balık','🐟','samaka'],
+['ش','şın','ş','شَمْس','güneş','☀️','şams'],['ص','sad','kalın s','صَقْر','şahin','🦅','sakr'],
+['ض','dad','kalın d','ضِفْدَع','kurbağa','🐸',"dıfda'"],['ط','tı','kalın t','طَائِرَة','uçak','✈️',"tâ'ira"],['ظ','zı','kalın peltek z','ظَرْف','zarf','✉️','zarf'],
+['ع','ayn','boğazı sıkarak çıkan ses','عَيْن','göz','👁️',"'ayn"],['غ','gayn','gırtlaktan ğ (Fr. r)','غَيْمَة','bulut','☁️','ğayma'],['ف','fe','f','فِيل','fil','🐘','fîl'],
+['ق','kaf','gırtlaktan kalın k','قِطَّة','kedi','🐱','kıtta'],['ك','kef','k','كِتَاب','kitap','📖','kitâb'],['ل','lam','l','لَيْمُون','limon','🍋','laymûn'],
+['م','mim','m','مَوْز','muz','🍌','mawz'],['ن','nun','n','نَجْمَة','yıldız','⭐','nacma'],['ه','he','yumuşak h','هَدِيَّة','hediye','🎁','hadiyya'],
+['و','vav','w / uzun û','وَرْدَة','gül','🌹','warda'],['ي','ye','y / uzun î','يَد','el','✋','yad']];
+const HAR=[['بَ','ba','Fetha (üstün): harfin üstünde küçük çizgi → a'],['بِ','bi','Kesra (esre): harfin altında çizgi → i'],['بُ','bu','Damme (ötre): üstte küçük vav → u'],
+['بْ','b','Sükûn: sesli harf yok'],['بّ','bb','Şedde: harf iki kez okunur'],['بًا','ban','Tenvin: sona n sesi eklenir']];
+// words: picture, Turkish, Turkish in Arabic letters, Arabic, Arabic reading, meaning for Arabs, meaning for Turks
+const W={
+greet:[['👋','Merhaba','مِرْهَبَا','مَرْحَبًا','marhaban','مرحباً','Merhaba'],['🌅','Günaydın','گُونَايْدِن','صَبَاحُ الْخَيْرِ',"sabâhu'l-hayr",'صباح الخير','Günaydın'],
+['🙂','Nasılsın?','نَاسِلْسِن؟','كَيْفَ حَالُكَ؟','kayfa hâluk?','كيف حالك؟','Nasılsın?'],['😊','İyiyim','إِيِيِم','أَنَا بِخَيْرٍ','anâ bi-hayr','أنا بخير','İyiyim'],
+['🙏','Teşekkürler','تِشِكُّورْلَر','شُكْرًا','şukran','شكراً','Teşekkürler'],['✅','Evet','إِڤِت','نَعَمْ',"na'am",'نعم','Evet'],['❌','Hayır','هَايِر','لَا','lâ','لا','Hayır'],
+['🤝','Görüşürüz','گُورُوشُورُز','مَعَ السَّلَامَةِ',"ma'a's-salâma",'نشوفك بعدين (مع السلامة)','Güle güle / Hoşça kal']],
+num:[['1️⃣','bir','بِر','وَاحِدٌ','wâhid','واحد ١','bir'],['2️⃣','iki','إِكِي','اِثْنَانِ','isnân','اثنان ٢','iki'],['3️⃣','üç','أُوتْش','ثَلَاثَةٌ','salâsa','ثلاثة ٣','üç'],
+['4️⃣','dört','دُورْت','أَرْبَعَةٌ',"arba'a",'أربعة ٤','dört'],['5️⃣','beş','بِش','خَمْسَةٌ','hamsa','خمسة ٥','beş'],['6️⃣','altı','أَلْتِ','سِتَّةٌ','sitta','ستة ٦','altı'],
+['7️⃣','yedi','يِدِي','سَبْعَةٌ',"sab'a",'سبعة ٧','yedi'],['8️⃣','sekiz','سِكِز','ثَمَانِيَةٌ','samâniya','ثمانية ٨','sekiz'],['9️⃣','dokuz','دُوكُوز','تِسْعَةٌ',"tis'a",'تسعة ٩','dokuz'],
+['🔟','on','أُون','عَشَرَةٌ',"'aşara",'عشرة ١٠','on']],
+fam:[['👨','baba','بَابَا','أَبٌ','ab','أب','baba'],['👩','anne','أَنِّه','أُمٌّ','umm','أم','anne'],['👦','erkek kardeş','إِرْكِك كَارْدِش','أَخٌ','ah','أخ','erkek kardeş'],
+['👧','kız kardeş','كِز كَارْدِش','أُخْتٌ','uht','أخت','kız kardeş'],['🧒','çocuk','تْشُوجُوك','طِفْلٌ','tifl','طفل','çocuk'],['👴','dede','دِدِه','جَدٌّ','cadd','جد','dede'],
+['👵','büyükanne','بُويُوك أَنِّه','جَدَّةٌ','cadda','جدة','büyükanne / nine']],
+food:[['💧','su','سُو','مَاءٌ',"mâ'",'ماء','su'],['🍞','ekmek','إِكْمِك','خُبْزٌ','hubz','خبز','ekmek'],['🍵','çay','تْشَاي','شَايٌ','şây','شاي','çay'],
+['☕','kahve','كَاهْڤِه','قَهْوَةٌ','kahwa','قهوة','kahve'],['🍎','elma','إِلْمَا','تُفَّاحَةٌ','tuffâha','تفاحة','elma'],['🥛','süt','سُوت','حَلِيبٌ','halîb','حليب','süt'],
+['🥩','et','إِت','لَحْمٌ','lahm','لحم','et'],['🍚','pilav','پِلَاڤ','أَرُزٌّ','aruzz','رز مطبوخ','pirinç / pilav']],
+col:[['🔴','kırmızı','كِرْمِزِي','أَحْمَرُ','ahmar','أحمر','kırmızı'],['🔵','mavi','مَاڤِي','أَزْرَقُ','azrak','أزرق','mavi'],['🟢','yeşil','يِشِل','أَخْضَرُ','ahdar','أخضر','yeşil'],
+['🟡','sarı','سَارِ','أَصْفَرُ','asfar','أصفر','sarı'],['⚫','siyah','سِيَاه','أَسْوَدُ','aswad','أسود','siyah'],['⚪','beyaz','بَيَاز','أَبْيَضُ','abyad','أبيض','beyaz']]};
+// sentences: t text, p pronunciation, w word-by-word, m meaning, n note
+const STR=[
+{pic:'🪪',t:'Benim adım Ahmet.',p:'بِنِيم أَدِم أَحْمِت',w:[['Benim','لي / تبعي'],['adım','اسمي'],['Ahmet','أحمد']],m:'اسمي أحمد.'},
+{pic:'💰',t:'Ne kadar?',p:'نِه كَدَار؟',w:[['Ne','ماذا'],['kadar','مقدار']],m:'كم السعر؟'},
+{pic:'🌍',t:'Nerelisin?',p:'نِرِه لِيسِن؟',w:[['Nere','أين'],['-li','من'],['-sin','أنت']],m:'من وين أنت؟',n:'كلمة وحدة مركّبة: أين + من + أنت'},
+{pic:'🤷',t:'Türkçe bilmiyorum.',p:'تُورْكْتْشِه بِلْمِيُورُم',w:[['Türkçe','التركية'],['bil','أعرف'],['-mi','لا'],['-yorum','أنا (الآن)']],m:'لا أعرف التركية.'},
+{pic:'💧',t:'Su istiyorum.',p:'سُو إِسْتِيُورُم',w:[['Su','ماء'],['istiyorum','أريد']],m:'أريد ماءً.'},
+{pic:'🏠',t:'Eve gidiyorum.',p:'إِڤِه گِيدِيُورُم',w:[['Ev','البيت'],['-e','إلى'],['gidiyorum','أذهب (أنا)']],m:'أنا ذاهب إلى البيت.'},
+{pic:'👋',t:'Naber?',p:'نَابَر؟',w:[['Ne','ما'],['haber','الخبر']],m:'شو الأخبار؟ (كيفك؟)',n:'Naber اختصار Ne haber، عامية بين الأصحاب'},
+{pic:'🌸',t:'Çok güzel!',p:'تْشُوك گُوزِل',w:[['Çok','كثير'],['güzel','جميل']],m:'جميل جداً!'},
+{pic:'😕',t:'Anlamadım.',p:'أَنْلَامَادِم',w:[['anla','فهم'],['-ma','لا'],['-dı','(ماضي)'],['-m','أنا']],m:'لم أفهم.'},
+{pic:'🐢',t:'Yavaş konuşur musun?',p:'يَاڤَاش كُونُوشُور مُوسُن؟',w:[['Yavaş','ببطء'],['konuşur','تتكلم'],['musun','هل أنت']],m:'ممكن تحكي على مهل؟'},
+{pic:'👍',t:'Tamam abi.',p:'تَمَام أَبِي',w:[['Tamam','تمام'],['abi','أخي الكبير']],m:'تمام يا أخي.',n:'abi = أخ كبير، بيقولوها لأي رجل باحترام'},
+{pic:'🧾',t:'Hesap lütfen.',p:'هِسَاپ لُوتْفِن',w:[['Hesap','الحساب'],['lütfen','من فضلك']],m:'الحساب من فضلك.'}];
+const SAR=[
+{pic:'🪪',t:'اِسْمِي أَحْمَدُ.',p:'ismî Ahmad',w:[['اِسْمِي','adım (isim + benim)'],['أَحْمَدُ','Ahmet']],m:'Benim adım Ahmet.'},
+{pic:'💰',t:'بِكَمْ هَذَا؟',p:'bikam hâzâ?',w:[['بِكَمْ','kaça'],['هَذَا','bu']],m:'Bu kaça?'},
+{pic:'🌍',t:'مِنْ أَيْنَ أَنْتَ؟',p:'min ayna anta?',w:[['مِنْ','-den'],['أَيْنَ','nere'],['أَنْتَ','sen']],m:'Nerelisin?'},
+{pic:'🤷',t:'لَا أَعْرِفُ الْعَرَبِيَّةَ.',p:"lâ a'rifu'l-'arabiyya",w:[['لَا','değil'],['أَعْرِفُ','biliyorum'],['الْعَرَبِيَّةَ','Arapça']],m:'Arapça bilmiyorum.'},
+{pic:'💧',t:'أُرِيدُ مَاءً.',p:"urîdu mâ'an",w:[['أُرِيدُ','istiyorum'],['مَاءً','su']],m:'Su istiyorum.'},
+{pic:'🏠',t:'أَنَا ذَاهِبٌ إِلَى الْبَيْتِ.',p:"anâ zâhibun ila'l-bayt",w:[['أَنَا','ben'],['ذَاهِبٌ','gidiyor'],['إِلَى','-e'],['الْبَيْتِ','ev']],m:'Eve gidiyorum.'},
+{pic:'👋',t:'كَيْفَ حَالُكَ؟',p:'kayfa hâluk?',w:[['كَيْفَ','nasıl'],['حَالُكَ','halin']],m:'Nasılsın?',n:'Kadına: كَيْفَ حَالُكِ (kayfa hâluki)'},
+{pic:'🌸',t:'جَمِيلٌ جِدًّا!',p:'camîlun ciddan',w:[['جَمِيلٌ','güzel'],['جِدًّا','çok']],m:'Çok güzel!'},
+{pic:'😕',t:'لَمْ أَفْهَمْ.',p:'lam afham',w:[['لَمْ','-me (geçmiş)'],['أَفْهَمْ','anlıyorum']],m:'Anlamadım.'},
+{pic:'🐢',t:'تَكَلَّمْ بِبُطْءٍ مِنْ فَضْلِكَ.',p:"takallam bi-but'in min fadlik",w:[['تَكَلَّمْ','konuş'],['بِبُطْءٍ','yavaşça'],['مِنْ فَضْلِكَ','lütfen']],m:'Lütfen yavaş konuş.'},
+{pic:'👍',t:'حَسَنًا يَا أَخِي.',p:'hasanan yâ ahî',w:[['حَسَنًا','tamam'],['يَا','ey'],['أَخِي','kardeşim']],m:'Tamam kardeşim.'},
+{pic:'🧾',t:'الْحِسَابُ مِنْ فَضْلِكَ.',p:'al-hisâbu min fadlik',w:[['الْحِسَابُ','hesap'],['مِنْ فَضْلِكَ','lütfen']],m:'Hesap lütfen.'}];
+const GTR=[
+{pic:'🙋‍♂️',t:'Ben geliyorum.',p:'بِن گِلِيُورُم',w:[['Ben','أنا'],['gel','يأتي'],['-iyor','الآن'],['-um','أنا']],m:'أنا آتٍ.',n:'الفعل التركي بيجي آخر الجملة، ونهايته بتحكيلك مين اللي عمل الفعل.'},
+{pic:'👉',t:'Sen geliyorsun.',p:'سِن گِلِيُورْسُن',w:[['Sen','أنت'],['gel-iyor','يأتي الآن'],['-sun','أنت']],m:'أنت آتٍ.'},
+{pic:'🚶',t:'O geliyor.',p:'أُو گِلِيُور',w:[['O','هو / هي'],['gel-iyor','يأتي الآن']],m:'هو (أو هي) آتٍ.',n:'ما في بالتركي فرق بين «هو» و«هي».'},
+{pic:'👫',t:'Biz geliyoruz.',p:'بِز گِلِيُورُز',w:[['Biz','نحن'],['gel-iyor','يأتي الآن'],['-uz','نحن']],m:'نحن آتون.'},
+{pic:'👥',t:'Siz geliyorsunuz.',p:'سِز گِلِيُورْسُنُز',w:[['Siz','أنتم'],['gel-iyor','يأتي الآن'],['-sunuz','أنتم']],m:'أنتم آتون.',n:'Siz كمان بتنقال لشخص واحد باحترام.'},
+{pic:'👨‍👩‍👧',t:'Onlar geliyorlar.',p:'أُونْلَار گِلِيُورْلَار',w:[['Onlar','هم'],['gel-iyor','يأتي الآن'],['-lar','هم']],m:'هم آتون.'},
+{pic:'🙅',t:'Gelmiyorum.',p:'گِلْمِيُورُم',w:[['gel','يأتي'],['-mi','لا'],['-yor','الآن'],['-um','أنا']],m:'أنا مش جاي.',n:'النفي: بنحط -me / -mi جوّا الفعل.'},
+{pic:'❓',t:'Geliyor musun?',p:'گِلِيُور مُوسُن؟',w:[['Geliyor','يأتي'],['mu','هل'],['-sun','أنت']],m:'هل أنت آتٍ؟',n:'السؤال: بنضيف mi / mı / mu / mü بعد الكلمة.'}];
+const GAR=[
+{pic:'🙋‍♂️',t:'أَنَا أَكْتُبُ.',p:'anâ aktubu',w:[['أَنَا','ben'],['أَكْتُبُ','yazıyorum']],m:'Ben yazıyorum.',n:'Fiilin başındaki harf kişiyi gösterir: أ ben, تـ sen, يـ o (erkek), نـ biz.'},
+{pic:'👉',t:'أَنْتَ تَكْتُبُ.',p:'anta taktubu',w:[['أَنْتَ','sen (erkek)'],['تَكْتُبُ','yazıyorsun']],m:'Sen yazıyorsun.'},
+{pic:'👩',t:'أَنْتِ تَكْتُبِينَ.',p:'anti taktubîna',w:[['أَنْتِ','sen (kadın)'],['تَكْتُبِينَ','yazıyorsun']],m:'Sen (kadın) yazıyorsun.',n:'Arapçada «sen» erkek ve kadın için farklıdır.'},
+{pic:'🚶',t:'هُوَ يَكْتُبُ.',p:'huwa yaktubu',w:[['هُوَ','o (erkek)'],['يَكْتُبُ','yazıyor']],m:'O (erkek) yazıyor.'},
+{pic:'🚶‍♀️',t:'هِيَ تَكْتُبُ.',p:'hiya taktubu',w:[['هِيَ','o (kadın)'],['تَكْتُبُ','yazıyor']],m:'O (kadın) yazıyor.'},
+{pic:'👫',t:'نَحْنُ نَكْتُبُ.',p:'nahnu naktubu',w:[['نَحْنُ','biz'],['نَكْتُبُ','yazıyoruz']],m:'Biz yazıyoruz.'},
+{pic:'👥',t:'أَنْتُمْ تَكْتُبُونَ.',p:'antum taktubûna',w:[['أَنْتُمْ','siz'],['تَكْتُبُونَ','yazıyorsunuz']],m:'Siz yazıyorsunuz.'},
+{pic:'👨‍👩‍👧',t:'هُمْ يَكْتُبُونَ.',p:'hum yaktubûna',w:[['هُمْ','onlar'],['يَكْتُبُونَ','yazıyorlar']],m:'Onlar yazıyorlar.'},
+{pic:'🙅',t:'لَا أَكْتُبُ.',p:'lâ aktubu',w:[['لَا','değil (-me)'],['أَكْتُبُ','yazıyorum']],m:'Yazmıyorum.',n:'Olumsuz: fiilin önüne لَا konur.'},
+{pic:'❓',t:'هَلْ تَكْتُبُ؟',p:'hal taktubu?',w:[['هَلْ','mi (soru)'],['تَكْتُبُ','yazıyorsun']],m:'Yazıyor musun?',n:'Soru: cümlenin başına هَلْ konur.'}];
+const DTR=[
+{pic:'🍅',t:'Merhaba abi, domates kaça?',p:'مِرْهَبَا أَبِي، دُومَاتِس كَاتْشَا؟',w:[['Merhaba','مرحباً'],['abi','أخي'],['domates','بندورة'],['kaça','بكم']],m:'مرحباً يا أخي، البندورة بكم؟',n:'الزبون'},
+{pic:'⚖️',t:'Kilosu otuz lira.',p:'كِيلُوسُو أُوتُوز لِيرَا',w:[['Kilo','كيلو'],['-su','ـه'],['otuz','ثلاثين'],['lira','ليرة']],m:'الكيلو بثلاثين ليرة.',n:'البائع'},
+{pic:'🛒',t:'İki kilo ver.',p:'إِكِي كِيلُو ڤِر',w:[['İki','اثنين'],['kilo','كيلو'],['ver','أعطِ']],m:'أعطني كيلوين.',n:'الزبون'},
+{pic:'🛍️',t:'Buyur abi, başka bir şey?',p:'بُويُور أَبِي، بَاشْكَا بِر شَيْ؟',w:[['Buyur','تفضّل'],['abi','أخي'],['başka','آخر'],['bir','واحد'],['şey','شيء']],m:'تفضّل يا أخي، بدك شي ثاني؟',n:'البائع'},
+{pic:'🙏',t:'Yok, sağ ol.',p:'يُوك، سَاا أُول',w:[['Yok','لا يوجد'],['sağ','سالم'],['ol','كُن']],m:'لا، شكراً.',n:'الزبون · sağ ol = شكراً بالعامية'}];
+const DAR=[
+{pic:'🍎',t:'السَّلَامُ عَلَيْكُمْ، بِكَمِ التُّفَّاحُ؟',p:"as-salâmu 'alaykum, bikami't-tuffâh?",w:[['السَّلَامُ','selam'],['عَلَيْكُمْ','üzerinize'],['بِكَمِ','kaça'],['التُّفَّاحُ','elma']],m:'Selamün aleyküm, elma kaça?',n:'Müşteri'},
+{pic:'⚖️',t:'وَعَلَيْكُمُ السَّلَامُ، الْكِيلُو بِعَشْرِ لِيرَاتٍ.',p:"wa 'alaykumu's-salâm, al-kîlû bi-'aşri lîrât",w:[['وَعَلَيْكُمُ','ve size'],['السَّلَامُ','selam'],['الْكِيلُو','kilo'],['بِعَشْرِ','on ile'],['لِيرَاتٍ','lira']],m:'Aleyküm selam, kilosu on lira.',n:'Satıcı'},
+{pic:'🛒',t:'أُرِيدُ كِيلُوَيْنِ مِنْ فَضْلِكَ.',p:'urîdu kîlûwayni min fadlik',w:[['أُرِيدُ','istiyorum'],['كِيلُوَيْنِ','iki kilo'],['مِنْ فَضْلِكَ','lütfen']],m:'İki kilo istiyorum lütfen.',n:'Müşteri'},
+{pic:'🛍️',t:'تَفَضَّلْ، هَلْ تُرِيدُ شَيْئًا آخَرَ؟',p:"tafaddal, hal turîdu şay'an âhar?",w:[['تَفَضَّلْ','buyur'],['هَلْ','mi (soru)'],['تُرِيدُ','istiyorsun'],['شَيْئًا','bir şey'],['آخَرَ','başka']],m:'Buyurun, başka bir şey ister misiniz?',n:'Satıcı'},
+{pic:'🙏',t:'لَا، شُكْرًا.',p:'lâ, şukran',w:[['لَا','hayır'],['شُكْرًا','teşekkürler']],m:'Hayır, teşekkürler.',n:'Müşteri'}];
+const TESTS={
+tr:[{q:'Merhaba',o:['مرحباً','شكراً','مع السلامة']},{q:'üç',o:['٣','٥','٨']},{q:'su',o:['ماء','خبز','شاي']},{q:'Eve gidiyorum.',o:['أنا ذاهب إلى البيت','أنا في البيت','البيت جميل']},{q:'Anlamadım.',o:['لم أفهم','لا أعرف','أنا تعبان']}],
+ar:[{q:'مَرْحَبًا',o:['Merhaba','Teşekkürler','Görüşürüz']},{q:'ثَلَاثَةٌ',o:['3','5','8']},{q:'مَاءٌ',o:['su','ekmek','çay']},{q:'أَنَا ذَاهِبٌ إِلَى الْبَيْتِ',o:['Eve gidiyorum','Evdeyim','Ev güzel']},{q:'لَمْ أَفْهَمْ',o:['Anlamadım','Bilmiyorum','Yorgunum']}]};
+
+/* ---------- building lessons ---------- */
+const nat=()=>S.dir==='tr'?'ar':'tr';
+const mkLetterTR=x=>{const lo=x[0].split(' ')[1],i=x[2].indexOf(lo);return{pic:x[4],big:x[0],bl:'tr',pron:x[1],pl:'ar',gloss:[[x[2],x[3]]],note:L('pronL')+' '+x[5],say:x[0].split(' ')[0]+'. '+x[2],
+ qz:{pic:x[4],q:x[2].slice(0,i)+'_'+x[2].slice(i+1),ql:'tr',a:x[0],al:'tr',say:x[2],kind:'qLetter'}}};
+const mkLetterAR=x=>({pic:x[5],big:x[0],bl:'ar',pron:x[1]+' — '+x[2],pl:'tr',gloss:[[x[3],x[4]]],note:L('pronL')+' '+x[6],say:x[0]+'، '+x[3],
+ qz:{pic:x[5],q:'_'+x[3].slice(1).replace(/^[ً-ْ]+/,''),ql:'ar',a:x[0],al:'ar',say:x[3],kind:'qLetter'}});
+const mkHar=h=>({pic:'',big:h[0],bl:'ar',pron:h[1],pl:'tr',mean:h[2],say:h[0],qz:{q:h[0],ql:'ar',a:h[1],al:'tr',say:h[0],kind:'qMean'}});
+const mkWord=x=>S.dir==='tr'
+ ?{pic:x[0],big:x[1],bl:'tr',pron:x[2],pl:'ar',mean:x[5],say:x[1],qz:{pic:x[0],q:x[1],ql:'tr',a:x[5],al:'ar',say:x[1],kind:'qMean'}}
+ :{pic:x[0],big:x[3],bl:'ar',pron:x[4],pl:'tr',mean:x[6],say:x[3],qz:{pic:x[0],q:x[3],ql:'ar',a:x[6],al:'tr',say:x[3],kind:'qMean'}};
+const mkSent=s=>({pic:s.pic,big:s.t,bl:S.dir,pron:s.p,pl:S.dir==='tr'?'ar':'tr',gloss:s.w,mean:s.m,note:s.n,say:s.t,qz:{pic:s.pic,q:s.t,ql:S.dir,a:s.m,al:nat(),say:s.t,kind:'qMean'}});
+function lessons(){
+ const t=S.dir==='tr',out=[],add=(lv,id,a,b,items)=>out.push({lv,id,name:t?a:b,items});
+ if(t){add(0,'a1','الحروف التركية ١','',TRL.slice(0,15).map(mkLetterTR));add(0,'a2','الحروف التركية ٢','',TRL.slice(15).map(mkLetterTR))}
+ else{add(0,'a1','','Arap harfleri 1',ARL.slice(0,14).map(mkLetterAR));add(0,'a2','','Arap harfleri 2',ARL.slice(14).map(mkLetterAR));add(0,'hr','','Harekeler (sesli işaretler)',HAR.map(mkHar))}
+ add(1,'w1','التحية','Selamlaşma',W.greet.map(mkWord));add(1,'w2','الأرقام','Sayılar',W.num.map(mkWord));add(1,'w3','العائلة','Aile',W.fam.map(mkWord));
+ add(1,'w4','الأكل والشرب','Yiyecek ve içecek',W.food.map(mkWord));add(1,'w5','الألوان','Renkler',W.col.map(mkWord));
+ const SS=t?STR:SAR;add(2,'s1','جمل يومية ١','Günlük cümleler 1',SS.slice(0,6).map(mkSent));add(2,'s2','جمل يومية ٢','Günlük cümleler 2',SS.slice(6).map(mkSent));
+ add(3,'g1','الضمائر والفعل والنفي والسؤال','Zamirler, fiil, olumsuz ve soru',(t?GTR:GAR).map(mkSent));
+ add(4,'d1','في السوق (محادثة)','Pazarda (diyalog)',(t?DTR:DAR).map(mkSent));
+ return out}
+const isOpen=(LS,i)=>i===0||!!S.done[LS[i-1].id]||!!S.done[LS[i].id];
+
+/* ---------- sound ---------- */
+const GEMINI_KEY='';
+let VOICES=[],CTTS=null,SAMPLE=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const DICT=!!SR;
+const aiKey=()=>(S.key||GEMINI_KEY||'').trim();
+async function gemini(prompt){
+ const key=aiKey();if(!key)throw{msg:'no key'};let last='';
+ for(const m of ['gemini-flash-latest','gemini-2.5-flash','gemini-2.0-flash']){
+  let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:.4}})})}catch(e){throw{msg:'network'}}
+  const j=await r.json().catch(()=>({}));
+  if(r.ok){const t=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('');if(t)return t;last='empty';continue}
+  last=j.error?.message||('HTTP '+r.status);if(r.status===404||r.status===400&&/model/i.test(last))continue;throw{msg:last}}
+ throw{msg:last}}
+const refreshAI=()=>{SAMPLE=aiKey()?async p=>({text:await gemini(p)}):null};
+const loadV=()=>{try{VOICES=speechSynthesis.getVoices()||[]}catch(e){}};
+if('speechSynthesis' in window){loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}}
+function speak(text,lang,slow){
+ const code=lang==='tr'?'tr':'ar';loadV();
+ const v=VOICES.find(x=>(x.lang||'').toLowerCase().replace('_','-').startsWith(code));
+ if('speechSynthesis' in window&&v){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=slow?.55:.9;speechSynthesis.speak(u);return}catch(e){}}
+ if(CTTS){CTTS.speak(text,{language:code,rate:slow?.7:1}).catch(()=>toast(L('noVoice')));return}
+ if('speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=code==='tr'?'tr-TR':'ar-SA';u.rate=slow?.55:.9;speechSynthesis.speak(u)}catch(e){}
+  if(VOICES.length)toast(L('noVoice'));return}
+ toast(L('noVoice'));
+}
+let tT=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),4200)}
+const norm=s=>String(s).toLocaleLowerCase(S.dir==='tr'?'tr':'ar').replace(/[ً-ْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[.,!?؟،:;"'«»()\-]/g,' ').replace(/\s+/g,' ').trim();
+let micHeard='',micCb=null,micOn=false;
+
+/* ---------- icons ---------- */
+const I={
+spk:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+slow:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><text x="15" y="16" font-size="9" font-family="sans-serif" font-weight="700">½</text></svg>',
+mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>',
+tr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h9M8.5 4v2M6 6c0 4 3 7 6 8M11 6c-1 4-4 7-7 8"/><path d="M13 20l4-9 4 9M14.5 17h5"/></svg>',
+gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+ok:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>',
+lock:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+play:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'};
+
+/* ---------- views ---------- */
+function header(){const LS=lessons(),d=LS.filter(x=>S.done[x.id]).length;
+ return `<div class="top"><div class="wrap"><div class="brand"><span>Köprü</span><span class="ar">جسر</span></div><div class="sub">${esc(L('tag'))}</div>
+ <div class="prog" role="progressbar" aria-valuenow="${d}" aria-valuemax="${LS.length}"><i style="width:${Math.round(d/LS.length*100)}%"></i></div></div></div>`}
+const views={
+welcome(){return `<div class="top"><div class="wrap hero"><div><h1>Köprü <span class="ar">جسر</span></h1><p>عربي ⇄ Türkçe</p></div></div></div>
+ <div class="wrap"><button class="choice" data-act="dir" data-v="tr" dir="rtl" lang="ar"><b class="ar">أنا عربي</b>بدي أتعلّم اللغة التركية (المحكية)</button>
+ <button class="choice" data-act="dir" data-v="ar" dir="ltr" lang="tr"><b>Türk’üm</b>Arapça (Fasih) öğrenmek istiyorum</button></div>`},
+level(){return header()+`<div class="wrap"><h2>${esc(L('lvQ'))}</h2>${L('lvO').map((o,i)=>`<button class="choice" data-act="lv" data-v="${i}"><b>${esc(o[0])}</b><span class="mut">${esc(o[1])}</span></button>`).join('')}
+ <button class="ghost" data-act="test" style="margin-top:8px">${esc(L('test'))}</button></div>`},
+test(){const q=V.test,it=TESTS[S.dir][q.i];if(!q.opts)q.opts=shuf(it.o.map((o,j)=>[o,j]));
+ return header()+`<div class="wrap"><div class="qbar"><i style="width:${q.i/5*100}%"></i></div><p class="mut">${esc(L('testQ'))} (${q.i+1}/5)</p>
+ <div class="card"><div class="big">${sp(S.dir,it.q)}</div></div>${q.opts.map(([o,j])=>`<button class="opt ${nat()==='ar'?'ar':''}" data-act="tans" data-v="${j}">${sp(nat(),o)}</button>`).join('')}</div>`},
+home(){const LS=lessons(),names=L('levels');let h=header()+'<div class="wrap">';
+ for(let lv=0;lv<6;lv++){const ls=LS.map((x,i)=>[x,i]).filter(([x])=>x.lv===lv);const dn=ls.filter(([x])=>S.done[x.id]).length;
+  h+=`<section class="lvl"><h3><span>${esc(names[lv])}</span><small>${ls.length?dn+' '+esc(L('of'))+' '+ls.length:''}</small></h3>`;
+  if(!ls.length&&lv===5)h+=aiBox();else if(!ls.length)h+=`<div class="soon">${esc(L('soon'))}</div>`;
+  for(const [x,i] of ls){const o=isOpen(LS,i),d=S.done[x.id];
+   h+=`<button class="les ${d?'done':o?'':'lock'}" data-act="les" data-v="${i}" ${o?'':'aria-disabled="true"'}><span class="ic">${d?I.ok:o?I.play:I.lock}</span><span>${esc(x.name)}</span><em>${x.items.length} · ${esc(d?L('done'):o?L('open'):L('lock'))}</em></button>`}
+  h+='</section>'}
+ return h+'</div>'},
+lesson(){const ls=cur(),i=V.i,it=ls.items[i],last=i===ls.items.length-1;
+ return header()+`<div class="wrap"><h2>${esc(ls.name)}</h2>${card(it)}
+ <div class="pager"><button class="ghost" data-act="prev" ${i?'':'disabled'}>${esc(L('prev'))}</button><span class="cnt">${i+1} / ${ls.items.length}</span>
+ ${last?`<button class="btn red" data-act="quiz">${esc(L('startQ'))}</button>`:`<button class="btn" data-act="next">${esc(L('next'))}</button>`}</div>
+ <p style="margin-top:14px"><button class="ghost" data-act="quiz">${esc(L('startQ'))}</button></p></div>`},
+quiz(){const Q=V.q,x=Q.list[Q.i];
+ return header()+`<div class="wrap"><div class="qbar"><i style="width:${Q.i/Q.list.length*100}%"></i></div>
+ <div class="card">${x.pic?`<div class="pic">${esc(x.pic)}</div>`:''}<div class="big ${x.ql==='ar'?'ar':''}" lang="${x.ql}" dir="${dl(x.ql)}">${esc(x.q)}</div>
+ <div class="acts"><button class="ib t" data-act="say" data-t="${esc(x.say)}" data-l="${x.ql}">${I.spk}${esc(L('listen'))}</button></div></div>
+ <p class="mut" style="margin:14px 0 4px">${esc(L(x.kind))}</p>
+ ${Q.opts.map((o,j)=>`<button class="opt ${x.al==='ar'?'ar':''} ${Q.ans!=null?(o===x.a?'good':j===Q.ans?'bad':''):''}" data-act="ans" data-v="${j}" ${Q.ans!=null?'disabled':''} lang="${x.al}" dir="${dl(x.al)}">${esc(o)}</button>`).join('')}
+ <div class="fb ${Q.ans!=null?(Q.opts[Q.ans]===x.a?'g':'b'):''}">${Q.ans==null?'':Q.opts[Q.ans]===x.a?esc(L('right')):esc(L('wrong'))+' '+sp(x.al,x.a)}</div>
+ ${Q.ans!=null?`<button class="btn" data-act="qnext">${esc(Q.i===Q.list.length-1?L('finish'):L('next'))}</button>`:''}</div>`},
+result(){const r=V.r,ok=r.pct>=70;
+ return header()+`<div class="wrap" style="text-align:center"><div class="seal ${ok?'ok':''}">${r.pct}%</div><h2>${esc(ok?L('pass'):L('fail'))}</h2>
+ <p class="mut">${r.score} / ${r.n}</p>${ok?`<button class="btn" data-act="home">${esc(L('toHome'))}</button>`:`<button class="btn red" data-act="quiz">${esc(L('retry'))}</button>
+ <p><button class="ghost" data-act="review">${esc(L('review'))}</button></p>`}</div>`},
+trans(){const src=V.tsrc||S.dir,dst=src==='tr'?'ar':'tr';V.tsrc=src;
+ return header()+`<div class="wrap"><h2>${esc(L('trT'))}</h2>
+ <p class="mut">${src==='tr'?'Türkçe':'العربية'} ${ui()==='ar'?'←':'→'} ${dst==='tr'?'Türkçe':'العربية'}</p>
+ <textarea id="tin" lang="${src}" dir="${dl(src)}" class="${src==='ar'?'ar':''}" placeholder="${esc(src==='tr'?L('trPh'):L('trPh2'))}">${esc(V.tin||'')}</textarea>
+ <div class="trrow"><button class="btn" data-act="tgo">${esc(L('trGo'))}</button><button class="ghost" data-act="tswap">⇄ ${esc(L('swap'))}</button>
+ <button class="ib t" data-act="tsay">${I.spk}</button></div><div id="tout"></div></div>`},
+set(){return header()+`<div class="wrap set"><h2>${esc(L('setT'))}</h2>
+ <button class="choice" data-act="chdir"><b>${esc(L('chDir'))}</b></button><button class="choice" data-act="chlv"><b>${esc(L('chLv'))}</b></button>
+ <button class="choice" data-act="reset" style="border-color:var(--red)"><b>${esc(L('reset'))}</b></button>
+ <h2 style="margin-top:26px">${esc(L('keyT'))}</h2>${GEMINI_KEY?`<p class="mut">${esc(L('keyBuilt'))}</p>`:''}<p class="mut">${esc(L('keyH'))}</p>
+ <div class="trrow"><input id="key" type="password" dir="ltr" autocomplete="off" value="${esc(S.key||'')}" placeholder="AIza…" style="flex:1;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)"><button class="ghost" data-act="key">${esc(L('keySave'))}</button></div>
+ <h2 style="margin-top:26px">${esc(L('inst'))}</h2><p>${esc(L('instA'))}</p><p>${esc(L('instI'))}</p><p>${esc(L('instP'))}</p></div>`}};
+function card(it){
+ const gl=it.gloss?`<div class="gloss" dir="${dl(it.bl)}">${it.gloss.map(([w,m])=>`<div class="chip"><b lang="${it.bl}" class="${it.bl==='ar'?'ar':''}">${esc(w)}</b><span lang="${nat()}" class="${nat()==='ar'?'ar':''}">${esc(m)}</span></div>`).join('')}</div>`:'';
+ return `<div class="card">${it.pic?`<div class="pic">${esc(it.pic)}</div>`:''}
+ <div class="big ${it.bl==='ar'?'ar':''}" lang="${it.bl}" dir="${dl(it.bl)}">${esc(it.big)}</div>
+ <div class="pron" lang="${it.pl}" dir="${dl(it.pl)}">${esc(it.pron||'')}</div>${gl}
+ ${it.mean?`<div class="mean">= ${sp(nat(),it.mean)}</div>`:''}${it.note?`<div class="note">${esc(it.note)}</div>`:''}
+ <div class="acts"><button class="ib" data-act="say" data-t="${esc(it.say)}" data-l="${it.bl}">${I.spk}${esc(L('listen'))}</button>
+ <button class="ib t" data-act="say" data-slow="1" data-t="${esc(it.say)}" data-l="${it.bl}">${I.slow}${esc(L('slow'))}</button>
+ ${DICT?`<button class="ib r" data-act="mic" data-l="${it.bl}" data-t="${esc(it.big)}">${I.mic}${esc(L('say'))}</button>`:''}</div><div class="heard" id="heard"></div></div>`}
+function nav(){const n=$('#nav');if(!S.dir||S.level==null||V.view==='welcome'||V.view==='level'||V.view==='test'){n.classList.add('hide');return}
+ const cur=V.view==='trans'?1:V.view==='set'?2:0,lab=L('nav');n.classList.remove('hide');
+ n.innerHTML=[['home',I.book],['trans',I.tr],['set',I.gear]].map(([v,ic],i)=>`<button data-act="go" data-v="${v}" class="${i===cur?'on':''}">${ic}<span>${esc(lab[i])}</span></button>`).join('')}
+function render(){const r=document.documentElement;r.lang=S.dir?ui():'ar';r.dir=S.dir?dl(ui()):'rtl';
+ $('#app').innerHTML=views[V.view]();nav();window.scrollTo(0,0)}
+
+/* ---------- actions ---------- */
+function setLevel(lv){S.level=lv;const LS=lessons();S.done={};LS.forEach(x=>{if(x.lv<lv)S.done[x.id]=true});save();V={view:'home'};render()}
+const cur=()=>V.ai||lessons()[V.les];
+function startQuiz(){const ls=cur();const list=shuf(ls.items.map(x=>x.qz)).slice(0,8);V.q={list,i:0,score:0,ans:null};mkOpts();V.view='quiz';render()}
+function mkOpts(){const Q=V.q,x=Q.list[Q.i],pool=[...new Set(cur().items.map(y=>y.qz.a))].filter(a=>a!==x.a);Q.opts=shuf([x.a,...shuf(pool).slice(0,3)]);Q.ans=null}
+async function translate(){
+ const txt=($('#tin').value||'').trim();V.tin=txt;if(!txt)return;const src=V.tsrc,dst=src==='tr'?'ar':'tr',out=$('#tout');
+ const g=`https://translate.google.com/?sl=${src}&tl=${dst}&text=${encodeURIComponent(txt)}&op=translate`;
+ const show=(pairs,meaning,ai,notes)=>{out.innerHTML=`<div class="box"><b>${esc(L('lit'))}</b><div class="gloss" dir="${dl(src)}">${pairs.map(([w,m])=>`<div class="chip"><b lang="${src}" class="${src==='ar'?'ar':''}">${esc(w)}</b><span lang="${dst}" class="${dst==='ar'?'ar':''}">${esc(m)}</span></div>`).join('')}</div>
+  ${meaning?`<p class="mean">${esc(L('meaning'))}: ${sp(dst,meaning)}</p>`:''}${notes&&notes.length?`<p><b>${esc(L('hard'))}</b></p>${notes.map(([t,x])=>`<div class="note" style="text-align:start"><b>${sp(src,t)}</b>: ${sp(dst,x)}</div>`).join('')}`:''}<p class="mut" style="font-size:14px">${esc(ai?L('ai'):L('dicNote'))}</p>
+  <a href="${esc(g)}" target="_blank" rel="noopener">${esc(L('gt'))}</a></div>`};
+ if(SAMPLE){out.innerHTML=`<p class="mut">${esc(L('wait'))}</p>`;
+  try{const S1=src==='tr'?'Turkish (often colloquial everyday Turkish)':'Modern Standard Arabic',D1=dst==='tr'?'Turkish':'Arabic';
+   const r=await SAMPLE(`You help a language learner. Translate this ${S1} text into ${D1}. First give a strictly literal word-by-word gloss in ${D1}, in source order (for Turkish words with suffixes you may split them like "gel-iyor-um"). Then give the natural full translation in ${D1}. Finally, if the text has idioms, slang, religious, legal, business or other difficult terms, explain each briefly in ${D1} (empty array if none). Reply with JSON only, no extra text: {"words":[{"w":"source word","m":"literal meaning"}],"meaning":"natural translation","notes":[{"term":"term","explain":"short explanation"}]}\nText: """${txt}"""`,{modelTier:'quick'});
+   const s=r.text,j=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1));
+   show((j.words||[]).map(x=>[String(x.w),String(x.m)]),String(j.meaning||''),true,(j.notes||[]).map(x=>[String(x.term),String(x.explain)]));return}catch(e){toast(L('aiErr')+(e&&e.msg?' ('+e.msg+')':''))}}
+ const D=dict(src);show(txt.split(/\s+/).map(w=>[w,D[norm(w)]||'?']),'',false)}
+function dict(src){const d={},put=(k,v)=>{k=norm(k);if(k&&!d[k])d[k]=v};
+ const tw=src==='tr';
+ for(const g of Object.values(W))for(const x of g){if(tw)put(x[1],x[5]);else put(x[3],x[6])}
+ for(const s of (tw?[...STR,...GTR,...DTR]:[...SAR,...GAR,...DAR]))for(const [w,m] of s.w)put(w,m);
+ if(tw)TRL.forEach(x=>put(x[2],x[3]));else ARL.forEach(x=>put(x[3],x[4]));
+ return d}
+let REC=null;
+function micClick(btn){
+ if(!SR){toast(L('noMic'));return}if(REC){try{REC.stop()}catch(e){}return}
+ const target=btn.dataset.t;micHeard='';
+ const done=()=>{REC=null;btn.classList.remove('on');{const h=$('#heard');if(!h)return;const a=norm(target).split(' '),b=norm(micHeard).split(' ');
+   const hit=a.filter(w=>b.some(z=>z===w||(w.length>3&&(z.startsWith(w.slice(0,4))||w.startsWith(z))))).length/Math.max(a.length,1);
+   h.innerHTML=micHeard.trim()?`${esc(L('heard'))} «${esc(micHeard.trim())}» — <b style="color:${hit>=.6?'var(--ok)':'var(--red)'}">${esc(hit>=.6?L('good'):L('close'))}</b>`:''}};
+ try{REC=new SR();REC.lang=btn.dataset.l==='tr'?'tr-TR':'ar-SA';REC.interimResults=false;REC.maxAlternatives=1;REC.continuous=false;
+  REC.onresult=e=>{micHeard=Array.from(e.results).map(r=>r[0].transcript).join(' ')};
+  REC.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')toast(L('noMic'))};REC.onend=done;REC.start();btn.classList.add('on')}catch(e){REC=null;toast(L('noMic'))}}
+function aiBox(){if(!SAMPLE)return `<div class="soon">${esc(L('aiNo'))}</div>`;
+ return `<p class="mut" style="margin:4px 0 8px">${esc(L('aiIntro'))}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">${L('aiTopics').map((t,i)=>`<button class="les" style="margin:0" data-act="ai" data-v="${i}"><span>${esc(t)}</span></button>`).join('')}</div>
+ <div class="trrow"><input id="aiown" placeholder="${esc(L('aiOwn'))}" style="flex:1;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)"><button class="ghost" data-act="aiown">${esc(L('aiGo'))}</button></div><p id="aist" class="mut"></p>`}
+let aiBusy=false;
+async function aiLesson(topic,btn){
+ if(!SAMPLE||aiBusy)return;aiBusy=true;const st=$('#aist');if(st){st.textContent=L('aiWait');st.scrollIntoView({block:'center'})}
+ const t=S.dir==='tr';
+ const prompt=t
+ ?`You are an expert teacher of Turkish for native Arabic speakers. Topic: "${topic}". Give 8 strong, advanced, genuinely common terms or expressions Turks really use about this topic (everyday spoken Turkish when natural). Be accurate. For each give: "term" (Turkish), "pron" (how to pronounce it written in Arabic letters with harakat), "gloss" (literal word-by-word breakdown as an array of [part, literal Arabic meaning]; split suffixes like "gel-iyor-um"), "meaning" (natural Arabic meaning), "example" (a short natural Turkish sentence using it), "exampleMeaning" (its Arabic translation), "emoji" (one emoji that pictures it).`
+ :`You are an expert teacher of Modern Standard Arabic (Fusha) for native Turkish speakers. Topic: "${topic}". Give 8 strong, advanced, genuinely common Fusha terms or expressions about this topic. Be accurate and write ALL Arabic with full harakat. For each give: "term" (Arabic with harakat), "pron" (Latin transliteration using Turkish spelling), "gloss" (literal word-by-word breakdown as an array of [Arabic word, literal Turkish meaning]), "meaning" (natural Turkish meaning), "example" (a short Fusha sentence with harakat using it), "exampleMeaning" (its Turkish translation), "emoji" (one emoji that pictures it).`;
+ try{const r=await SAMPLE(prompt+` Reply with JSON only, no extra text: {"items":[{"term":"","pron":"","gloss":[["",""]],"meaning":"","example":"","exampleMeaning":"","emoji":""}]}`,{modelTier:'default'});
+  const s=r.text,j=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1));const n=nat(),bl=S.dir;
+  const items=(j.items||[]).filter(x=>x&&x.term&&x.meaning).slice(0,10).map(x=>{const g=Array.isArray(x.gloss)?x.gloss.filter(Array.isArray).map(p=>[String(p[0]??''),String(p[1]??'')]):null;
+   return{pic:String(x.emoji||'').slice(0,8),big:String(x.term),bl,pron:String(x.pron||''),pl:bl==='tr'?'ar':'tr',gloss:g&&g.length?g:null,mean:String(x.meaning),
+   note:x.example?L('ex')+' '+String(x.example)+' — '+String(x.exampleMeaning||''):'',say:String(x.term),qz:{pic:String(x.emoji||'').slice(0,8),q:String(x.term),ql:bl,a:String(x.meaning),al:n,say:String(x.term),kind:'qMean'}}});
+  if(items.length<4)throw 0;
+  V={view:'lesson',ai:{name:topic,items},i:0};render()}
+ catch(e){const s2=$('#aist');if(s2)s2.textContent=L('aiErr')+(e&&e.msg?' ('+e.msg+')':'')}
+ finally{aiBusy=false}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,v=b.dataset.v;
+ if(a==='dir'){S.dir=v;S.level=null;S.done={};save();V={view:'level'};render()}
+ else if(a==='lv')setLevel(+v);
+ else if(a==='test'){V={view:'test',test:{i:0,score:0}};render()}
+ else if(a==='tans'){const q=V.test;if(+v===0)q.score++;q.i++;q.opts=null;if(q.i>=5)setLevel(q.score<=1?0:q.score===2?1:q.score===3?2:3);else render()}
+ else if(a==='les'){const LS=lessons(),i=+v;if(!isOpen(LS,i))return;V={view:'lesson',les:i,i:0};render()}
+ else if(a==='next'){V.i++;render()}else if(a==='prev'){V.i--;render()}
+ else if(a==='say')speak(b.dataset.t,b.dataset.l,!!b.dataset.slow)
+ else if(a==='mic')micClick(b)
+ else if(a==='key'){S.key=($('#key').value||'').trim();save();refreshAI();toast(L('keyOk'))}
+ else if(a==='quiz')startQuiz()
+ else if(a==='ai')aiLesson(L('aiTopics')[+v],b)
+ else if(a==='aiown'){const t=($('#aiown').value||'').trim();if(t)aiLesson(t,b)}
+ else if(a==='ans'){const Q=V.q;if(Q.ans!=null)return;Q.ans=+v;const x=Q.list[Q.i];if(Q.opts[Q.ans]===x.a)Q.score++;render()}
+ else if(a==='qnext'){const Q=V.q;if(Q.i<Q.list.length-1){Q.i++;mkOpts();render()}else{const pct=Math.round(Q.score/Q.list.length*100);if(pct>=70&&!V.ai){S.done[lessons()[V.les].id]=true;save()}V.r={pct,score:Q.score,n:Q.list.length};V.view='result';render()}}
+ else if(a==='review'){V.view='lesson';V.i=0;render()}
+ else if(a==='home'||(a==='go'&&v==='home')){V={view:'home'};render()}
+ else if(a==='go'){V={view:v,tsrc:S.dir};render()}
+ else if(a==='tgo')translate()
+ else if(a==='tswap'){V.tin=$('#tin').value;V.tsrc=V.tsrc==='tr'?'ar':'tr';render()}
+ else if(a==='tsay'){const t=$('#tin').value.trim();if(t)speak(t,V.tsrc)}
+ else if(a==='chdir'){V={view:'welcome'};render()}
+ else if(a==='chlv'){V={view:'level'};render()}
+ else if(a==='reset'){if(!V.sure){V.sure=1;toast(L('sure'));return}S={dir:null,level:null,done:{}};save();V={view:'welcome'};toast(T.ar.cleared+' · '+T.tr.cleared);render()}
+});
+refreshAI();render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
