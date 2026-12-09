@@ -12,20 +12,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE  warm, patient teacher; short clear words
    IDEA   an Iznik-tile exercise book: cobalt cover, turquoise tiles, one red seal for success
    PICTURE the lesson card itself: a big picture, the word, its sound, and the word-by-word gloss
    COLOUR cobalt #173f8a leads, turquoise #1a9e9a supports, tulip red #d7263d accent
-   TYPE   Rubik for interface and Turkish, Arial for Arabic text; LAYOUT one calm column, max 720px */
+   TYPE   Rubik for interface and Turkish, the device's own font for Arabic text; LAYOUT one calm column, max 720px */
 :root{--bg:#f5f7fb;--ink:#152038;--mut:#5d6884;--card:#ffffff;--line:#e2e8f2;--blue:#2453d6;--teal:#0ea5a4;--red:#f43f5e;--gold:#fbbf24;--ok:#16a34a;--g1:#1e3a8a;--g2:#0ea5a4;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--ink:#eaf0fb;--mut:#9ba8c6;--card:#141d33;--line:#25314f;--blue:#4f7dff;--ok:#34d399;--g1:#172b6b;--g2:#0b7f7e;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0b1220;--ink:#eaf0fb;--mut:#9ba8c6;--card:#141d33;--line:#25314f;--blue:#4f7dff;--ok:#34d399;--g1:#172b6b;--g2:#0b7f7e;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:104px}
-html[lang=ar] body{font-family:Arial,"Noto Sans Arabic",Rubik,sans-serif}
-.ar{font-family:Arial,"Noto Sans Arabic",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:104px}
+html[lang=ar] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif}
+.ar{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0;background:none}
 button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:720px;margin:0 auto;padding:18px max(4vw,16px)}
@@ -37,33 +37,34 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outlin
 <style>
 .top{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'%3E%3Cpath d='M28 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 0l10 10M56 0L46 10M0 56l10-10M56 56L46 46'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,var(--g1),var(--blue) 55%,var(--g2));color:#fff;border-radius:0 0 26px 26px}
 .top .wrap{padding-block:16px 18px}
-.brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:26px;line-height:1.1}
-.brand .ar{font-size:24px;color:#9fe6e2}
+.brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:24px;line-height:1.1}
+.as{font-size:12px;font-weight:700;color:#fff;opacity:.85;border:1.5px solid rgba(255,255,255,.6);border-radius:6px;padding:1px 5px;align-self:center;letter-spacing:.5px}
+.brand .ar{font-size:22px;color:#9fe6e2}
 .sub{opacity:.85;font-size:15px;margin-top:4px}
 .prog{height:10px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:12px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--gold);border-radius:9px}
 .hero{min-height:52vh;display:grid;place-items:center;text-align:center}
-.hero h1{font-size:clamp(40px,9vw,58px);margin:0;line-height:1.05}
+.hero h1{font-size:clamp(36px,8vw,52px);margin:0;line-height:1.05}
 .hero h1 .ar{color:#9fe6e2;display:block}
 .hero p{margin:10px 0 0;opacity:.9;font-size:17px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;background:var(--blue);color:#fff;font-weight:700;font-size:17px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;background:var(--blue);color:#fff;font-weight:700;font-size:16px}
 .btn.teal{background:var(--teal)}.btn.red{background:var(--red)}
 .ghost{width:100%;padding:12px 16px;border:2px solid var(--line);font-weight:500}
-.choice{display:block;width:100%;text-align:start;padding:16px 18px;margin:10px 0;background:var(--card);border:2px solid var(--line);font-size:17px;font-weight:500}
-.choice b{display:block;font-size:19px}
+.choice{display:block;width:100%;text-align:start;padding:16px 18px;margin:10px 0;background:var(--card);border:2px solid var(--line);font-size:16px;font-weight:500}
+.choice b{display:block;font-size:17px}
 .choice:hover{border-color:var(--teal)}
-h2{font-size:24px;line-height:1.2;margin:8px 0 14px}
+h2{font-size:21px;line-height:1.25;margin:8px 0 12px}
 </style>
 <style>
 .hi{display:flex;align-items:center;gap:16px;margin-top:14px}
 .ring{flex:none;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.22) 0)}
 .ring b{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--g1);font-size:17px}
-.hi p{margin:0;font-size:15px;opacity:.92}.hi h2{margin:0 0 4px;font-size:22px;color:#fff}
+.hi p{margin:0;font-size:15px;opacity:.92}.hi h2{margin:0 0 4px;font-size:20px;color:#fff}
 .cont{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:12px 16px;background:#fff;color:var(--g1);font-weight:700;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .lv{--c:var(--teal);background:var(--card);border-radius:22px;padding:14px;margin:16px 0;box-shadow:0 2px 0 var(--line),0 8px 24px rgba(20,32,56,.06);border-top:6px solid var(--c)}
 .lvh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .num{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:800;font-size:22px}
-.lvh b{display:block;font-size:17px;line-height:1.3}.lvh small{color:var(--mut);font-size:13px}
+.lvh b{display:block;font-size:16px;line-height:1.3}.lvh small{color:var(--mut);font-size:13px}
 .mini{height:6px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden}.mini i{display:block;height:100%;background:var(--c)}
 .lv .les{background:var(--bg);border-color:transparent}.lv .les .ic{background:var(--c)}.lv .les.done .ic{background:var(--ok)}
 .sign{position:fixed;bottom:calc(70px + env(safe-area-inset-bottom));inset-inline-end:10px;font:500 11px/1 Rubik,sans-serif;color:var(--mut);opacity:.75;z-index:4;pointer-events:none;letter-spacing:.2px}
@@ -72,7 +73,7 @@ h2{font-size:24px;line-height:1.2;margin:8px 0 14px}
 .msg.me{align-self:flex-start;background:var(--blue);color:#fff;border-end-start-radius:6px}
 html[dir=ltr] .msg.me{align-self:flex-end}html[dir=ltr] .msg.ai{align-self:flex-start}
 .msg.ai{align-self:flex-end;background:var(--card);border:1.5px solid var(--line);border-end-end-radius:6px}
-.msg .tx{font-size:19px;font-weight:500}.msg .tl{color:var(--mut);font-size:15px;margin-top:4px}
+.msg .tx{font-size:17px;font-weight:500}.msg .tx.ar{font-size:22px;line-height:1.9}.msg .tl{color:var(--mut);font-size:15px;margin-top:4px}
 .msg .fx{margin-top:8px;font-size:14px;background:color-mix(in srgb,var(--gold) 18%,transparent);border-radius:10px;padding:6px 10px}
 .sugg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.sugg button{padding:8px 14px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-size:15px}
 .lvl{margin:22px 0}
@@ -86,18 +87,23 @@ html[dir=ltr] .msg.me{align-self:flex-end}html[dir=ltr] .msg.ai{align-self:flex-
 </style>
 <style>
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 18px;text-align:center}
-.pic{font-size:88px;line-height:1.15;height:110px;display:grid;place-items:center}
-.pic.txt{font-family:Arial,"Noto Sans Arabic",sans-serif;font-size:72px;color:var(--teal)}
-.big{font-size:clamp(30px,8vw,44px);font-weight:700;line-height:1.25;margin:6px 0 2px;overflow-wrap:anywhere}
-.big.ar{font-size:clamp(34px,9vw,50px);line-height:1.6}
-.pron{color:var(--teal);font-size:18px;font-weight:500}
+.pic{font-size:78px;line-height:1.15;height:98px;display:grid;place-items:center}
+.pic.txt{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif;font-size:72px;color:var(--teal)}
+.big{font-size:clamp(27px,7vw,40px);font-weight:700;line-height:1.25;margin:6px 0 2px;overflow-wrap:anywhere}
+.big.ar{font-size:clamp(32px,8.5vw,46px);line-height:1.9}
+.big.long{font-size:clamp(21px,5.4vw,28px)}.big.ar.long{font-size:clamp(24px,6.2vw,32px)}
+.hk{margin-top:14px;text-align:start;border-top:1.5px dashed var(--line);padding-top:10px}.hk summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:36px;display:flex;align-items:center;justify-content:center}
+.hkw{margin:10px 0}.hkt{font-size:26px;text-align:center;line-height:1.9}.hkr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.hkc{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center;min-width:64px}
+.hkc b{display:block;font-size:28px;line-height:1.7}.hkc i{display:block;font-style:normal;font-weight:700;color:var(--teal);font-size:15px}.hkc span{display:block;font-size:11px;color:var(--mut);max-width:110px}
+.pron{color:var(--teal);font-size:16px;font-weight:500}
 .pron small{color:var(--mut);font-weight:400;font-size:14px}
 .gloss{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px}
 .chip{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;min-width:56px}
-.chip b{display:block;font-size:18px}.chip b.ar{font-size:22px}
-.chip span{display:block;color:var(--red);font-size:15px}
-.mean{font-size:20px;font-weight:700;margin-top:10px}
-.note{margin-top:10px;font-size:15px;color:var(--mut);background:var(--bg);border-radius:12px;padding:8px 12px}
+.chip b{display:block;font-size:16px}.chip b.ar{font-size:21px;line-height:1.8}
+.chip span{display:block;color:var(--red);font-size:14px}
+.mean{font-size:18px;font-weight:700;margin-top:10px}
+.note{margin-top:10px;font-size:14px;color:var(--mut);background:var(--bg);border-radius:12px;padding:8px 12px}
 .acts{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
 .ib{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:var(--blue);color:#fff;font-weight:500}
 .ib.t{background:var(--teal)}.ib.r{background:var(--red)}.ib.on{animation:pulse 1s infinite}
@@ -107,27 +113,26 @@ html[dir=ltr] .msg.me{align-self:flex-end}html[dir=ltr] .msg.ai{align-self:flex-
 .pager{display:flex;align-items:center;gap:10px;margin-top:14px}
 .pager button{flex:1}.pager .cnt{flex:none;color:var(--mut);font-size:15px}
 .qbar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}.qbar i{display:block;height:100%;background:var(--teal)}
-.opt{display:block;width:100%;padding:14px;margin:8px 0;background:var(--bg);border:2px solid var(--line);font-size:19px;font-weight:500}
-.opt.ar{font-size:23px}.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
+.opt{display:block;width:100%;padding:14px;margin:8px 0;background:var(--bg);border:2px solid var(--line);font-size:17px;font-weight:500}
+.opt.ar{font-size:20px}.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
 .fb{font-weight:700;margin:6px 0 10px;min-height:26px}.fb.g{color:var(--ok)}.fb.b{color:var(--red)}
 .seal{width:150px;height:150px;margin:10px auto;border-radius:50%;display:grid;place-items:center;font-size:44px;font-weight:800;color:#fff;background:var(--red);box-shadow:0 0 0 8px color-mix(in srgb,var(--red) 25%,transparent)}
 .seal.ok{background:var(--ok);box-shadow:0 0 0 8px color-mix(in srgb,var(--ok) 25%,transparent)}
 </style>
 <style>
-textarea{width:100%;min-height:110px;font:inherit;font-size:18px;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
 .trrow{display:flex;gap:10px;align-items:center;margin:10px 0}.trrow .btn{flex:1}.trrow .ghost{width:auto;flex:none}
 .box{background:var(--card);border-radius:16px;padding:14px;margin:8px 0}
 .nav{position:fixed;inset:auto 0 0 0;background:var(--card);box-shadow:0 -6px 20px rgba(20,32,56,.08);border-top:2px solid var(--line);display:flex;justify-content:center;padding:6px max(env(safe-area-inset-left),8px) max(env(safe-area-inset-bottom),6px);z-index:5}
-.nav button{flex:1;max-width:200px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:var(--mut);padding:6px}
+.nav button{flex:1;max-width:200px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mut);padding:6px}
 .nav button svg{width:24px;height:24px}.nav button.on{color:var(--blue);font-weight:700}
 #toast{position:fixed;inset:auto 16px 92px 16px;max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:15px;z-index:9;opacity:0;pointer-events:none;transition:opacity .3s}
 #toast.on{opacity:1}
 .set p{margin:6px 0 14px}
 </style>
-<main id="app"><div class="top"><div class="wrap hero"><div><h1>Köprü <span class="ar">جسر</span></h1><p>عربي ⇄ Türkçe</p></div></div></div></main>
+<main id="app"><div class="top"><div class="wrap hero"><div><h1>Köprü <span class="ar">جسر</span></h1><span class="as" dir="ltr" style="font-size:14px">AŞ</span><p>عربي ⇄ Türkçe</p></div></div></div></main>
 <nav class="nav hide" id="nav"></nav>
 <div id="toast" role="status"></div>
-<div class="sign" dir="ltr">© Ahmad Fahid</div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -156,7 +161,7 @@ wait:'عم ترجم…',ai:'ترجمة بالذكاء الاصطناعي، مم�
 pronL:'تُلفظ:',heard:'سمعتك تقول:',good:'نطق ممتاز!',close:'قريب، جرّب مرة ثانية',
 noVoice:'جهازك ما فيه صوت تركي. من إعدادات الجوال ← تحويل النص إلى كلام ← نزّل اللغة التركية.',
 setT:'الإعدادات',chDir:'غيّر اللغة',chLv:'أعد سؤال المستوى',reset:'امسح كل التقدّم',sure:'متأكد؟ اضغط مرة ثانية للمسح',cleared:'انمسح التقدّم',
-quota:'خلصت الحصة المجانية لليوم. بترجع تشتغل بكرا تلقائياً، وبالوقت هذا بيشتغل قاموس التطبيق.',keyBad:'المفتاح مش صحيح. انسخه من جديد وحطه بالإعدادات.',keyT:'مفتاح الذكاء الاصطناعي (Gemini)',keyH:'مجاني من aistudio.google.com — بينحفظ على هالجهاز بس.',keySave:'احفظ المفتاح',keyOk:'انحفظ المفتاح',keyBuilt:'التطبيق فيه مفتاح جاهز، ما بتحتاج تحط شي.',noMic:'المايكروفون مش مدعوم بهالمتصفح. جرّب Chrome.',instI:'على الآيفون: افتح الرابط من Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية».',inst:'تثبيت التطبيق',instA:'على الأندرويد: افتح الرابط من Chrome ← القائمة ⋮ ← «إضافة إلى الشاشة الرئيسية».',instP:'على الكمبيوتر: افتح الرابط من Chrome أو Edge ← زر التثبيت جنب العنوان، أو القائمة ← «تثبيت».',
+quota:'خلصت الحصة المجانية لليوم. بترجع تشتغل بكرا تلقائياً، وبالوقت هذا بيشتغل قاموس التطبيق.',keyBad:'المفتاح مش صحيح. انسخه من جديد وحطه بالإعدادات.',hrk:'شرح الحركات حرفاً حرفاً',playAll:'استمع للمحادثة كاملة',dlgIntro:'أو اطلب من الذكاء الاصطناعي محادثة بجمل طويلة عن أي موضوع:',dlgTopics:['عند الطبيب','في الفندق','مكالمة تلفون','مقابلة عمل','التسوّق','السؤال عن الطريق','في الجامع','في المطار'],aiVoice:'صوت عربي محسّن بالذكاء الاصطناعي (بيلفظ الحركات وآخر الكلمات صح)',keyT:'مفتاح الذكاء الاصطناعي (Gemini)',keyH:'مجاني من aistudio.google.com — بينحفظ على هالجهاز بس.',keySave:'احفظ المفتاح',keyOk:'انحفظ المفتاح',keyBuilt:'التطبيق فيه مفتاح جاهز، ما بتحتاج تحط شي.',noMic:'المايكروفون مش مدعوم بهالمتصفح. جرّب Chrome.',instI:'على الآيفون: افتح الرابط من Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية».',inst:'تثبيت التطبيق',instA:'على الأندرويد: افتح الرابط من Chrome ← القائمة ⋮ ← «إضافة إلى الشاشة الرئيسية».',instP:'على الكمبيوتر: افتح الرابط من Chrome أو Edge ← زر التثبيت جنب العنوان، أو القائمة ← «تثبيت».',
 start:'خلّينا نبلّش'},
 tr:{tag:'Adım adım Fasih Arapça öğren',lvQ:'Arapça seviyen nedir?',
 lvO:[['Sıfırdan','Hiç bilmiyorum'],['Biraz','Harfleri ve birkaç kelimeyi biliyorum'],['Kısa cümleler','Anlıyorum ama konuşamıyorum'],['Biraz konuşuyorum','Kendimi geliştirmek istiyorum']],
@@ -173,7 +178,7 @@ wait:'Çevriliyor…',ai:'Yapay zekâ çevirisi; küçük hatalar olabilir.',dic
 pronL:'Okunuşu:',heard:'Duyduğum:',good:'Harika telaffuz!',close:'Yakın, tekrar dene',
 noVoice:'Cihazında Arapça ses yok. Ayarlar → Metin okuma → Arapça dil paketini indir.',
 setT:'Ayarlar',chDir:'Dili değiştir',chLv:'Seviye sorusunu tekrarla',reset:'Tüm ilerlemeyi sıfırla',sure:'Emin misin? Silmek için tekrar bas',cleared:'İlerleme silindi',
-quota:'Bugünkü ücretsiz kota doldu. Yarın kendiliğinden çalışır; bu arada uygulama sözlüğü kullanılır.',keyBad:'Anahtar geçersiz. Yeniden kopyalayıp Ayarlar’a yapıştır.',keyT:'Yapay zekâ anahtarı (Gemini)',keyH:'aistudio.google.com’dan ücretsiz — yalnızca bu cihazda saklanır.',keySave:'Anahtarı kaydet',keyOk:'Anahtar kaydedildi',keyBuilt:'Uygulamada hazır bir anahtar var, bir şey girmene gerek yok.',noMic:'Bu tarayıcı mikrofonu desteklemiyor. Chrome’u dene.',instI:'iPhone: bağlantıyı Safari’de aç → Paylaş düğmesi → «Ana Ekrana Ekle».',inst:'Uygulamayı yükle',instA:'Android: bağlantıyı Chrome’da aç → menü ⋮ → «Ana ekrana ekle».',instP:'Bilgisayar: bağlantıyı Chrome ya da Edge’de aç → adres çubuğundaki yükle düğmesi veya menü → «Yükle».',
+quota:'Bugünkü ücretsiz kota doldu. Yarın kendiliğinden çalışır; bu arada uygulama sözlüğü kullanılır.',keyBad:'Anahtar geçersiz. Yeniden kopyalayıp Ayarlar’a yapıştır.',hrk:'Harekeleri harf harf açıkla',playAll:'Tüm diyaloğu dinle',dlgIntro:'Ya da yapay zekâdan istediğin konuda uzun cümlelerle bir diyalog iste:',dlgTopics:['Doktorda','Otelde','Telefon görüşmesi','İş görüşmesi','Alışveriş','Yol sormak','Camide','Havalimanında'],aiVoice:'Gelişmiş Arapça ses (yapay zekâ): harekeleri ve kelime sonlarını doğru okur',keyT:'Yapay zekâ anahtarı (Gemini)',keyH:'aistudio.google.com’dan ücretsiz — yalnızca bu cihazda saklanır.',keySave:'Anahtarı kaydet',keyOk:'Anahtar kaydedildi',keyBuilt:'Uygulamada hazır bir anahtar var, bir şey girmene gerek yok.',noMic:'Bu tarayıcı mikrofonu desteklemiyor. Chrome’u dene.',instI:'iPhone: bağlantıyı Safari’de aç → Paylaş düğmesi → «Ana Ekrana Ekle».',inst:'Uygulamayı yükle',instA:'Android: bağlantıyı Chrome’da aç → menü ⋮ → «Ana ekrana ekle».',instP:'Bilgisayar: bağlantıyı Chrome ya da Edge’de aç → adres çubuğundaki yükle düğmesi veya menü → «Yükle».',
 start:'Hadi başlayalım'}};
 const ui=()=>S.dir==='ar'?'tr':'ar';
 const L=k=>T[ui()][k];
@@ -205,8 +210,24 @@ const ARL=[
 ['ق','kaf','gırtlaktan kalın k','قِطَّة','kedi','🐱','kıtta'],['ك','kef','k','كِتَاب','kitap','📖','kitâb'],['ل','lam','l','لَيْمُون','limon','🍋','laymûn'],
 ['م','mim','m','مَوْز','muz','🍌','mawz'],['ن','nun','n','نَجْمَة','yıldız','⭐','nacma'],['ه','he','yumuşak h','هَدِيَّة','hediye','🎁','hadiyya'],
 ['و','vav','w / uzun û','وَرْدَة','gül','🌹','warda'],['ي','ye','y / uzun î','يَد','el','✋','yad']];
+const HAR2=[
+['كِتَابٌ','kitâbun','Tenvin (damme) ٌ : sona «un» eklenir — kitâbun (bir kitap)'],
+['كِتَابًا','kitâban','Tenvin (fetha) ً : sona «an» eklenir; çoğu zaman yanına elif yazılır'],
+['كِتَابٍ','kitâbin','Tenvin (kesra) ٍ : sona «in» eklenir'],
+['بَا','bâ','Uzun a: fethadan sonra elif → sesi uzat (â)'],
+['بُو','bû','Uzun u: dammeden sonra vav → sesi uzat (û)'],
+['بِي','bî','Uzun i: kesradan sonra ye → sesi uzat (î)'],
+['مَدْرَسَةٌ','madrasatun','Tâ marbûta ة : kelime sonunda «t» okunur; durakta «h» gibi: madrasah'],
+['عَلَى','\'alâ','Elif maksûra ى : noktasız ye, uzun «â» okunur'],
+['سَأَلَ','sa\'ala','Hemze أ : kısa bir boğaz kesintisi (sa-ala)'],
+['الْقَمَرُ','al-kamaru','Kamerî harf: «el» tam okunur, lam üstünde sükûn var'],
+['الشَّمْسُ','aş-şamsu','Şemsî harf: lam okunmaz, sonraki harf şeddeli (çift) okunur'],
+['كَتَبَ','kataba','Örnek: üç fetha → ka-ta-ba (yazdı)']];
 const HAR=[['بَ','ba','Fetha (üstün): harfin üstünde küçük çizgi → a'],['بِ','bi','Kesra (esre): harfin altında çizgi → i'],['بُ','bu','Damme (ötre): üstte küçük vav → u'],
-['بْ','b','Sükûn: sesli harf yok'],['بّ','bb','Şedde: harf iki kez okunur'],['بًا','ban','Tenvin: sona n sesi eklenir']];
+['بْ','b','Sükûn ْ : harfin üstünde küçük daire → sesli harf yok'],['بَّ','bba','Şedde ّ : harf iki kez okunur (b-ba)'],['أَبْ','ab','Örnek: elif + fetha, be + sükûn → ab'],
+['كُتُبٌ','kutubun','Örnek: damme, damme, tenvin → ku-tu-bun (kitaplar)'],['مِنْ','min','Örnek: kesra + sükûn → min (-den)']];
+const NOJ='اأإآدذرزوؤة';
+const FORMS=ARL.map(x=>{const l=x[0],j=!NOJ.includes(l);return [l,x[1],j?[l,l+'ـ','ـ'+l+'ـ','ـ'+l]:[l,'ـ'+l],j]});
 // words: picture, Turkish, Turkish in Arabic letters, Arabic, Arabic reading, meaning for Arabs, meaning for Turks
 const W={
 greet:[['👋','Merhaba','مِرْهَبَا','مَرْحَبًا','marhaban','مرحباً','Merhaba'],['🌅','Günaydın','گُونَايْدِن','صَبَاحُ الْخَيْرِ',"sabâhu'l-hayr",'صباح الخير','Günaydın'],
@@ -284,6 +305,48 @@ const DAR=[
 {pic:'🛒',t:'أُرِيدُ كِيلُوَيْنِ مِنْ فَضْلِكَ.',p:'urîdu kîlûwayni min fadlik',w:[['أُرِيدُ','istiyorum'],['كِيلُوَيْنِ','iki kilo'],['مِنْ فَضْلِكَ','lütfen']],m:'İki kilo istiyorum lütfen.',n:'Müşteri'},
 {pic:'🛍️',t:'تَفَضَّلْ، هَلْ تُرِيدُ شَيْئًا آخَرَ؟',p:"tafaddal, hal turîdu şay'an âhar?",w:[['تَفَضَّلْ','buyur'],['هَلْ','mi (soru)'],['تُرِيدُ','istiyorsun'],['شَيْئًا','bir şey'],['آخَرَ','başka']],m:'Buyurun, başka bir şey ister misiniz?',n:'Satıcı'},
 {pic:'🙏',t:'لَا، شُكْرًا.',p:'lâ, şukran',w:[['لَا','hayır'],['شُكْرًا','teşekkürler']],m:'Hayır, teşekkürler.',n:'Müşteri'}];
+const DTR2=[
+{pic:'🍽️',t:'Hoş geldiniz! Kaç kişisiniz?',p:'هُوش گِلْدِينِز! كَاتْش كِيشِيسِينِز؟',w:[['Hoş','طيّب'],['geldiniz','جئتم'],['Kaç','كم'],['kişi','شخص'],['-siniz','أنتم']],m:'أهلاً وسهلاً! كم شخص أنتم؟',n:'الجرسون'},
+{pic:'🪟',t:'İki kişiyiz. Pencere kenarında bir masa var mı?',p:'إِكِي كِيشِيِز. پِنْجِرِه كِنَارِنْدَا بِر مَاسَا ڤَار مِي؟',w:[['İki','اثنان'],['kişi-yiz','أشخاص-نحن'],['Pencere','الشبّاك'],['kenar-ı-nda','جنب-ـه-في'],['bir','واحد'],['masa','طاولة'],['var mı','هل يوجد']],m:'نحن شخصين. في طاولة جنب الشبّاك؟',n:'الزبون'},
+{pic:'🥤',t:'Tabii, buyurun. Ne içmek istersiniz?',p:'تَابِيي، بُويُورُن. نِه إِتْشْمِك إِسْتِرْسِينِز؟',w:[['Tabii','طبعاً'],['buyurun','تفضّلوا'],['Ne','ماذا'],['içmek','أن تشربوا'],['istersiniz','تريدون']],m:'طبعاً، تفضّلوا. شو بتحبّوا تشربوا؟',n:'الجرسون'},
+{pic:'🍢',t:'İki çay, bir de karışık ızgara alabilir miyiz?',p:'إِكِي تْشَاي، بِر دِه كَارِشِك إِزْگَارَا أَلَابِيلِير مِيِيز؟',w:[['İki','اثنان'],['çay','شاي'],['bir de','وكمان واحد'],['karışık','مشكّل'],['ızgara','مشاوي'],['alabilir miyiz','هل نستطيع أن نأخذ']],m:'ممكن ناخد اتنين شاي وصحن مشاوي مشكّلة؟',n:'الزبون'},
+{pic:'⏱️',t:'Tabii. Yemekler yirmi dakikaya hazır olur.',p:'تَابِيي. يِمِكْلِر يِرْمِي دَاكِيكَايَا هَازِر أُولُور',w:[['Tabii','طبعاً'],['Yemek-ler','الأكل-ات'],['yirmi','عشرين'],['dakika-ya','دقيقة-إلى'],['hazır','جاهز'],['olur','يصير']],m:'أكيد. الأكل بيجهز خلال عشرين دقيقة.',n:'الجرسون'},
+{pic:'🧾',t:'Hesabı alabilir miyiz lütfen? Her şey çok lezzetliydi.',p:'هِسَابِ أَلَابِيلِير مِيِيز لُوتْفِن؟ هِر شَيْ تْشُوك لِزِّتْلِيدِي',w:[['Hesab-ı','الحساب'],['alabilir miyiz','هل نستطيع أن نأخذ'],['lütfen','من فضلك'],['Her şey','كل شيء'],['çok','جداً'],['lezzetli-ydi','لذيذ-كان']],m:'ممكن الحساب لو سمحت؟ كل شي كان طيب كتير.',n:'الزبون'}];
+const DTR3=[
+{pic:'🚕',t:'Abi, Taksim’e gidelim mi?',p:'أَبِي، تَاكْسِيمِه گِيدِلِيم مِي؟',w:[['Abi','أخي'],['Taksim’e','إلى تقسيم'],['gidelim mi','هل نذهب']],m:'يا أخي، منروح على تقسيم؟',n:'الراكب'},
+{pic:'🚦',t:'Tabii, binin. Trafik biraz yoğun ama yarım saatte varırız.',p:'تَابِيي، بِينِين. تْرَافِيك بِرَاز يُوون أَمَّا يَارِم سَاتْتِه ڤَارِرِز',w:[['Tabii','طبعاً'],['binin','اركبوا'],['Trafik','السير'],['biraz','قليلاً'],['yoğun','كثيف'],['ama','لكن'],['yarım','نصف'],['saat-te','ساعة-في'],['varırız','نصل']],m:'أكيد، اركبوا. السير شوي زحمة بس بنوصل بنص ساعة.',n:'السائق'},
+{pic:'📟',t:'Taksimetreyi açar mısın?',p:'تَاكْسِيمِتْرِيي أَتْشَار مِسِن؟',w:[['Taksimetre-yi','العدّاد'],['açar mısın','هل تفتح']],m:'ممكن تشغّل العدّاد؟',n:'الراكب'},
+{pic:'👌',t:'Açtım abi, merak etme.',p:'أَتْشْتِم أَبِي، مِرَاك إِتْمِه',w:[['Aç-tı-m','فتح-ـتُ (ماضي)-أنا'],['abi','أخي'],['merak etme','لا تقلق']],m:'شغّلته يا أخي، لا تقلق.',n:'السائق'},
+{pic:'📍',t:'Şurada durabilir misin? Burada ineceğim.',p:'شُورَادَا دُورَابِيلِير مِيسِن؟ بُورَادَا إِنِجِيِم',w:[['Şurada','هناك'],['durabilir misin','هل تستطيع أن تقف'],['Burada','هنا'],['ineceğim','سأنزل']],m:'ممكن توقف هناك؟ رح أنزل هون.',n:'الراكب'},
+{pic:'💵',t:'Tamam. Toplam iki yüz lira.',p:'تَمَام. تُوپْلَام إِكِي يُوز لِيرَا',w:[['Tamam','تمام'],['Toplam','المجموع'],['iki yüz','مئتان'],['lira','ليرة']],m:'تمام. المجموع ميتين ليرة.',n:'السائق'}];
+const DTR4=[
+{pic:'👋',t:'Merhaba, ben Ahmet. Ürdün’den geldim, burada yeniyim.',p:'مِرْهَبَا، بِن أَحْمِت. أُورْدُونْدِن گِلْدِيم، بُورَادَا يِنِييِم',w:[['Merhaba','مرحباً'],['ben','أنا'],['Ahmet','أحمد'],['Ürdün’den','من الأردن'],['geldim','جئتُ'],['burada','هنا'],['yeni-yim','جديد-أنا']],m:'مرحبا، أنا أحمد. إجيت من الأردن، وأنا جديد هون.',n:'أحمد'},
+{pic:'🤝',t:'Memnun oldum! Ben de Mehmet. Ne iş yapıyorsun?',p:'مِمْنُون أُولْدُوم! بِن دِه مِهْمِت. نِه إِيش يَاپِيُورْسُن؟',w:[['Memnun','مسرور'],['oldum','صرتُ'],['Ben de','وأنا كمان'],['Mehmet','محمد'],['Ne','ماذا'],['iş','عمل'],['yapıyorsun','تعمل']],m:'تشرّفنا! وأنا محمد. شو بتشتغل؟',n:'محمد'},
+{pic:'🚗',t:'Araba ticareti yapıyorum. Sen nerede çalışıyorsun?',p:'أَرَابَا تِجَارِتِي يَاپِيُورُم. سِن نِرِدِه تْشَالِشِيُورْسُن؟',w:[['Araba','سيارة'],['ticaret-i','تجارة-ـها'],['yapıyorum','أعمل'],['Sen','أنت'],['nerede','أين'],['çalışıyorsun','تشتغل']],m:'بشتغل بتجارة السيارات. وأنت وين بتشتغل؟',n:'أحمد'},
+{pic:'🏥',t:'Bir hastanede hemşireyim. Türkçen çok iyi, nerede öğrendin?',p:'بِر هَاسْتَانِدِه هِمْشِيرِييِم. تُورْكْتْشِن تْشُوك إِيي، نِرِدِه أُورِنْدِين؟',w:[['Bir','واحد'],['hastane-de','مستشفى-في'],['hemşire-yim','ممرّض-أنا'],['Türkçe-n','تركيّتك'],['çok iyi','جيدة جداً'],['nerede','أين'],['öğrendin','تعلّمتَ']],m:'أنا ممرّض بمستشفى. تركيّتك كتير منيحة، وين تعلّمتها؟',n:'محمد'},
+{pic:'📱',t:'Köprü diye bir uygulamadan öğreniyorum!',p:'كُوپْرُو دِيِه بِر أُويْگُولَامَادَان أُورِنِيُورُم',w:[['Köprü diye','اسمه كوبرو'],['bir','واحد'],['uygulama-dan','تطبيق-من'],['öğreniyorum','أتعلّم']],m:'عم بتعلّم من تطبيق اسمه كوبرو!',n:'أحمد'},
+{pic:'🍵',t:'Harika! Hadi bir çay içelim.',p:'هَارِيكَا! هَادِي بِر تْشَاي إِتْشِلِيم',w:[['Harika','رائع'],['Hadi','يلّا'],['bir çay','شاي'],['içelim','لنشرب']],m:'رائع! يلّا نشرب شاي.',n:'محمد'}];
+const DAR2=[
+{pic:'🍽️',t:'أَهْلًا وَسَهْلًا! كَمْ شَخْصًا أَنْتُمْ؟',p:'ahlan wa sahlan! kam şahsan antum?',w:[['أَهْلًا وَسَهْلًا','hoş geldiniz'],['كَمْ','kaç'],['شَخْصًا','kişi'],['أَنْتُمْ','siz']],m:'Hoş geldiniz! Kaç kişisiniz?',n:'Garson'},
+{pic:'🪟',t:'نَحْنُ اثْنَانِ. هَلْ تُوجَدُ طَاوِلَةٌ بِجَانِبِ النَّافِذَةِ؟',p:'nahnu-snâni. hal tûcadu tâwilatun bi-cânibi\'n-nâfiza?',w:[['نَحْنُ','biz'],['اثْنَانِ','iki'],['هَلْ','mi (soru)'],['تُوجَدُ','bulunur'],['طَاوِلَةٌ','masa'],['بِجَانِبِ','yanında'],['النَّافِذَةِ','pencere']],m:'İki kişiyiz. Pencere kenarında bir masa var mı?',n:'Müşteri'},
+{pic:'🥤',t:'بِالتَّأْكِيدِ، تَفَضَّلُوا. مَاذَا تُرِيدُونَ أَنْ تَشْرَبُوا؟',p:'bi\'t-ta\'kîdi, tafaddalû. mâzâ turîdûna an taşrabû?',w:[['بِالتَّأْكِيدِ','elbette'],['تَفَضَّلُوا','buyurun'],['مَاذَا','ne'],['تُرِيدُونَ','istiyorsunuz'],['أَنْ تَشْرَبُوا','içmek']],m:'Elbette, buyurun. Ne içmek istersiniz?',n:'Garson'},
+{pic:'🍢',t:'كُوبَيْنِ مِنَ الشَّايِ، وَطَبَقًا مِنَ الْمَشَاوِي الْمُشَكَّلَةِ مِنْ فَضْلِكَ.',p:'kûbayni mina\'ş-şâyi, wa tabakan mina\'l-maşâwi\'l-muşakkalati min fadlik.',w:[['كُوبَيْنِ','iki bardak'],['مِنَ','-den'],['الشَّايِ','çay'],['وَطَبَقًا','ve bir tabak'],['مِنَ','-den'],['الْمَشَاوِي','ızgara'],['الْمُشَكَّلَةِ','karışık'],['مِنْ فَضْلِكَ','lütfen']],m:'İki bardak çay ve bir tabak karışık ızgara lütfen.',n:'Müşteri'},
+{pic:'⏱️',t:'حَسَنًا. سَيَكُونُ الطَّعَامُ جَاهِزًا بَعْدَ عِشْرِينَ دَقِيقَةً.',p:'hasanan. sa-yakûnu\'t-ta\'âmu câhizan ba\'da \'işrîna dakîka.',w:[['حَسَنًا','tamam'],['سَيَكُونُ','olacak'],['الطَّعَامُ','yemek'],['جَاهِزًا','hazır'],['بَعْدَ','sonra'],['عِشْرِينَ','yirmi'],['دَقِيقَةً','dakika']],m:'Tamam. Yemek yirmi dakika sonra hazır olur.',n:'Garson'},
+{pic:'🧾',t:'الْحِسَابُ مِنْ فَضْلِكَ، كَانَ الطَّعَامُ لَذِيذًا جِدًّا.',p:'al-hisâbu min fadlik, kâna\'t-ta\'âmu lazîzan ciddan.',w:[['الْحِسَابُ','hesap'],['مِنْ فَضْلِكَ','lütfen'],['كَانَ','idi'],['الطَّعَامُ','yemek'],['لَذِيذًا','lezzetli'],['جِدًّا','çok']],m:'Hesap lütfen, yemek çok lezzetliydi.',n:'Müşteri'}];
+const DAR3=[
+{pic:'🚕',t:'مِنْ فَضْلِكَ، أُرِيدُ أَنْ أَذْهَبَ إِلَى وَسَطِ الْمَدِينَةِ.',p:'min fadlik, urîdu an azhaba ilâ wasati\'l-madîna.',w:[['مِنْ فَضْلِكَ','lütfen'],['أُرِيدُ','istiyorum'],['أَنْ أَذْهَبَ','gitmek(im)'],['إِلَى','-e'],['وَسَطِ','merkez'],['الْمَدِينَةِ','şehir']],m:'Lütfen, şehir merkezine gitmek istiyorum.',n:'Yolcu'},
+{pic:'🚦',t:'تَفَضَّلْ بِالرُّكُوبِ. الطَّرِيقُ مُزْدَحِمٌ قَلِيلًا، لَكِنَّنَا سَنَصِلُ خِلَالَ نِصْفِ سَاعَةٍ.',p:'tafaddal bi\'r-rukûb. at-tarîku muzdahimun kalîlan, lâkinnanâ sa-nasilu hilâla nisfi sâ\'a.',w:[['تَفَضَّلْ','buyur'],['بِالرُّكُوبِ','binmeye'],['الطَّرِيقُ','yol'],['مُزْدَحِمٌ','kalabalık'],['قَلِيلًا','biraz'],['لَكِنَّنَا','ama biz'],['سَنَصِلُ','varacağız'],['خِلَالَ','içinde'],['نِصْفِ','yarım'],['سَاعَةٍ','saat']],m:'Buyurun binin. Yol biraz kalabalık ama yarım saatte varırız.',n:'Şoför'},
+{pic:'📟',t:'هَلْ يُمْكِنُكَ أَنْ تُشَغِّلَ الْعَدَّادَ؟',p:'hal yumkinuka an tuşağğila\'l-\'addâd?',w:[['هَلْ','mi (soru)'],['يُمْكِنُكَ','sana mümkün'],['أَنْ تُشَغِّلَ','çalıştırmak'],['الْعَدَّادَ','taksimetre']],m:'Taksimetreyi açabilir misin?',n:'Yolcu'},
+{pic:'👌',t:'نَعَمْ، شَغَّلْتُهُ. لَا تَقْلَقْ.',p:'na\'am, şağğaltuhu. lâ taklak.',w:[['نَعَمْ','evet'],['شَغَّلْتُهُ','onu çalıştırdım'],['لَا تَقْلَقْ','endişelenme']],m:'Evet, açtım. Merak etme.',n:'Şoför'},
+{pic:'📍',t:'قِفْ هُنَا مِنْ فَضْلِكَ، سَأَنْزِلُ هُنَا.',p:'kif hunâ min fadlik, sa-anzilu hunâ.',w:[['قِفْ','dur'],['هُنَا','burada'],['مِنْ فَضْلِكَ','lütfen'],['سَأَنْزِلُ','ineceğim'],['هُنَا','burada']],m:'Burada dur lütfen, burada ineceğim.',n:'Yolcu'},
+{pic:'💵',t:'حَسَنًا، الْمَجْمُوعُ مِائَتَا لِيرَةٍ.',p:'hasanan, al-macmû\'u mi\'atâ lîra.',w:[['حَسَنًا','tamam'],['الْمَجْمُوعُ','toplam'],['مِائَتَا','iki yüz'],['لِيرَةٍ','lira']],m:'Tamam, toplam iki yüz lira.',n:'Şoför'}];
+const DAR4=[
+{pic:'👋',t:'مَرْحَبًا، أَنَا مُحَمَّدٌ مِنْ تُرْكِيَا، وَأَنَا جَدِيدٌ هُنَا.',p:'marhaban, anâ muhammadun min turkiyâ, wa anâ cadîdun hunâ.',w:[['مَرْحَبًا','merhaba'],['أَنَا','ben'],['مُحَمَّدٌ','Mehmet'],['مِنْ','-den'],['تُرْكِيَا','Türkiye'],['وَأَنَا','ve ben'],['جَدِيدٌ','yeni'],['هُنَا','burada']],m:'Merhaba, ben Türkiye’den Mehmet, burada yeniyim.',n:'Mehmet'},
+{pic:'🤝',t:'أَهْلًا بِكَ! أَنَا أَحْمَدُ. مَاذَا تَعْمَلُ؟',p:'ahlan bik! anâ ahmadu. mâzâ ta\'malu?',w:[['أَهْلًا','hoş geldin'],['بِكَ','sana'],['أَنَا','ben'],['أَحْمَدُ','Ahmet'],['مَاذَا','ne'],['تَعْمَلُ','yapıyorsun']],m:'Hoş geldin! Ben Ahmet. Ne iş yapıyorsun?',n:'Ahmet'},
+{pic:'🏥',t:'أَعْمَلُ مُمَرِّضًا فِي مُسْتَشْفًى. وَأَنْتَ؟',p:'a\'malu mumarridan fî mustaşfâ. wa anta?',w:[['أَعْمَلُ','çalışıyorum'],['مُمَرِّضًا','hemşire olarak'],['فِي','-de'],['مُسْتَشْفًى','hastane'],['وَأَنْتَ','ya sen']],m:'Bir hastanede hemşire olarak çalışıyorum. Ya sen?',n:'Mehmet'},
+{pic:'🚗',t:'أَعْمَلُ فِي تِجَارَةِ السَّيَّارَاتِ. لُغَتُكَ الْعَرَبِيَّةُ جَيِّدَةٌ! أَيْنَ تَعَلَّمْتَهَا؟',p:'a\'malu fî ticârati\'s-sayyârât. lugatuka\'l-\'arabiyyatu cayyida! ayna ta\'allamtahâ?',w:[['أَعْمَلُ','çalışıyorum'],['فِي','-de'],['تِجَارَةِ','ticaret'],['السَّيَّارَاتِ','arabalar'],['لُغَتُكَ','dilin'],['الْعَرَبِيَّةُ','Arapça'],['جَيِّدَةٌ','iyi'],['أَيْنَ','nerede'],['تَعَلَّمْتَهَا','onu öğrendin']],m:'Araba ticaretinde çalışıyorum. Arapçan iyi! Nerede öğrendin?',n:'Ahmet'},
+{pic:'📱',t:'أَتَعَلَّمُهَا مِنْ تَطْبِيقٍ اسْمُهُ «كُوبْرُو».',p:'ata\'allamuhâ min tatbîkini-smuhu «Köprü».',w:[['أَتَعَلَّمُهَا','onu öğreniyorum'],['مِنْ','-den'],['تَطْبِيقٍ','uygulama'],['اسْمُهُ','adı'],['كُوبْرُو','Köprü']],m:'Köprü adında bir uygulamadan öğreniyorum.',n:'Mehmet'},
+{pic:'🍵',t:'رَائِعٌ! هَيَّا نَشْرَبُ الشَّايَ مَعًا.',p:'râ\'i\'un! hayyâ naşrabu\'ş-şâya ma\'an.',w:[['رَائِعٌ','harika'],['هَيَّا','hadi'],['نَشْرَبُ','içelim'],['الشَّايَ','çay'],['مَعًا','birlikte']],m:'Harika! Hadi birlikte çay içelim.',n:'Ahmet'}];
 const TESTS={
 tr:[{q:'Merhaba',o:['مرحباً','شكراً','مع السلامة']},{q:'üç',o:['٣','٥','٨']},{q:'su',o:['ماء','خبز','شاي']},{q:'Eve gidiyorum.',o:['أنا ذاهب إلى البيت','أنا في البيت','البيت جميل']},{q:'Anlamadım.',o:['لم أفهم','لا أعرف','أنا تعبان']}],
 ar:[{q:'مَرْحَبًا',o:['Merhaba','Teşekkürler','Görüşürüz']},{q:'ثَلَاثَةٌ',o:['3','5','8']},{q:'مَاءٌ',o:['su','ekmek','çay']},{q:'أَنَا ذَاهِبٌ إِلَى الْبَيْتِ',o:['Eve gidiyorum','Evdeyim','Ev güzel']},{q:'لَمْ أَفْهَمْ',o:['Anlamadım','Bilmiyorum','Yorgunum']}]};
@@ -292,8 +355,10 @@ ar:[{q:'مَرْحَبًا',o:['Merhaba','Teşekkürler','Görüşürüz']},{q:'
 const nat=()=>S.dir==='tr'?'ar':'tr';
 const mkLetterTR=x=>{const lo=x[0].split(' ')[1],i=x[2].indexOf(lo);return{pic:x[4],big:x[0],bl:'tr',pron:x[1],pl:'ar',gloss:[[x[2],x[3]]],note:L('pronL')+' '+x[5],say:x[0].split(' ')[0]+'. '+x[2],
  qz:{pic:x[4],q:x[2].slice(0,i)+'_'+x[2].slice(i+1),ql:'tr',a:x[0],al:'tr',say:x[2],kind:'qLetter'}}};
-const mkLetterAR=x=>({pic:x[5],big:x[0],bl:'ar',pron:x[1]+' — '+x[2],pl:'tr',gloss:[[x[3],x[4]]],note:L('pronL')+' '+x[6],say:x[0]+'، '+x[3],
+const mkLetterAR=x=>({hk:x[3],pic:x[5],big:x[0],bl:'ar',pron:x[1]+' — '+x[2],pl:'tr',gloss:[[x[3],x[4]]],note:L('pronL')+' '+x[6],say:x[0]+'، '+x[3],
  qz:{pic:x[5],q:'_'+x[3].slice(1).replace(/^[ً-ْ]+/,''),ql:'ar',a:x[0],al:'ar',say:x[3],kind:'qLetter'}});
+const mkForm=f=>({pic:'',big:f[2].join('   '),bl:'ar',pron:f[1],pl:'tr',mean:f[3]?'Tek · Başta · Ortada · Sonda':'Tek · Sonda',note:f[3]?'':'Bu harf kendinden sonraki harfe bağlanmaz.',say:f[0],
+ qz:{q:f[3]?f[2][2]:f[2][1],ql:'ar',a:f[1],al:'tr',say:f[0],kind:'qMean'}});
 const mkHar=h=>({pic:'',big:h[0],bl:'ar',pron:h[1],pl:'tr',mean:h[2],say:h[0],qz:{q:h[0],ql:'ar',a:h[1],al:'tr',say:h[0],kind:'qMean'}});
 const mkWord=x=>S.dir==='tr'
  ?{pic:x[0],big:x[1],bl:'tr',pron:x[2],pl:'ar',mean:x[5],say:x[1],qz:{pic:x[0],q:x[1],ql:'tr',a:x[5],al:'ar',say:x[1],kind:'qMean'}}
@@ -302,12 +367,16 @@ const mkSent=s=>({pic:s.pic,big:s.t,bl:S.dir,pron:s.p,pl:S.dir==='tr'?'ar':'tr',
 function lessons(){
  const t=S.dir==='tr',out=[],add=(lv,id,a,b,items)=>out.push({lv,id,name:t?a:b,items});
  if(t){add(0,'a1','الحروف التركية ١','',TRL.slice(0,15).map(mkLetterTR));add(0,'a2','الحروف التركية ٢','',TRL.slice(15).map(mkLetterTR))}
- else{add(0,'a1','','Arap harfleri 1',ARL.slice(0,14).map(mkLetterAR));add(0,'a2','','Arap harfleri 2',ARL.slice(14).map(mkLetterAR));add(0,'hr','','Harekeler (sesli işaretler)',HAR.map(mkHar))}
+ else{add(0,'a1','','Arap harfleri 1',ARL.slice(0,14).map(mkLetterAR));add(0,'a2','','Arap harfleri 2',ARL.slice(14).map(mkLetterAR));add(0,'f1','','Harflerin şekilleri 1',FORMS.slice(0,14).map(mkForm));add(0,'f2','','Harflerin şekilleri 2',FORMS.slice(14).map(mkForm));
+  add(0,'hr','','Harekeler 1: kısa sesliler, sükûn, şedde',HAR.map(mkHar));add(0,'hr2','','Harekeler 2: tenvin, uzatma, ة ى ء, el-',HAR2.map(mkHar))}
  add(1,'w1','التحية','Selamlaşma',W.greet.map(mkWord));add(1,'w2','الأرقام','Sayılar',W.num.map(mkWord));add(1,'w3','العائلة','Aile',W.fam.map(mkWord));
  add(1,'w4','الأكل والشرب','Yiyecek ve içecek',W.food.map(mkWord));add(1,'w5','الألوان','Renkler',W.col.map(mkWord));
  const SS=t?STR:SAR;add(2,'s1','جمل يومية ١','Günlük cümleler 1',SS.slice(0,6).map(mkSent));add(2,'s2','جمل يومية ٢','Günlük cümleler 2',SS.slice(6).map(mkSent));
  add(3,'g1','الضمائر والفعل والنفي والسؤال','Zamirler, fiil, olumsuz ve soru',(t?GTR:GAR).map(mkSent));
  add(4,'d1','في السوق (محادثة)','Pazarda (diyalog)',(t?DTR:DAR).map(mkSent));
+ add(4,'d2','في المطعم (محادثة)','Lokantada (diyalog)',(t?DTR2:DAR2).map(mkSent));
+ add(4,'d3','في التكسي (محادثة)','Takside (diyalog)',(t?DTR3:DAR3).map(mkSent));
+ add(4,'d4','التعارف (محادثة طويلة)','Tanışma (uzun diyalog)',(t?DTR4:DAR4).map(mkSent));
  return out}
 const isOpen=(LS,i)=>i===0||!!S.done[LS[i-1].id]||!!S.done[LS[i].id];
 
@@ -340,15 +409,36 @@ async function gemini0(prompt){
 const refreshAI=()=>{SAMPLE=aiKey()?async p=>({text:await gemini(p)}):null};
 const loadV=()=>{try{VOICES=speechSynthesis.getVoices()||[]}catch(e){}};
 if('speechSynthesis' in window){loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}}
-function speak(text,lang,slow){
+let ACTX=null,CUR=null;
+function actx(){try{ACTX=ACTX||new (window.AudioContext||window.webkitAudioContext)();if(ACTX.state==='suspended')ACTX.resume()}catch(e){}return ACTX}
+const TTSM=['gemini-2.5-flash-preview-tts','gemini-2.5-flash-tts','gemini-flash-tts-latest','gemini-2.5-pro-preview-tts'];
+async function aiVoice(text,slow){
+ const key=aiKey();if(!key)throw 0;const id='https://tts.local/'+hsh((slow?'s|':'n|')+text);let b64=null,rate=24000;
+ try{const c=await caches.open('kopru-tts');const r=await c.match(id);if(r){const j=await r.json();b64=j.d;rate=j.r}}catch(e){}
+ if(!b64){let order=TTSM.slice();try{const g=localStorage.getItem('kopru.ttsm');if(g)order=[g,...order.filter(x=>x!==g)]}catch(e){}
+  for(const m of order){let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({contents:[{parts:[{text:(slow?'Say very slowly and clearly, in Modern Standard Arabic, pronouncing every vowel mark including word endings: ':'Say clearly in Modern Standard Arabic, pronouncing every vowel mark including word endings: ')+text}]}],
+    generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Kore'}}}}})})}catch(e){throw 0}
+   if(r.status===404||r.status===400)continue;if(!r.ok)throw 0;
+   const j=await r.json().catch(()=>({}));const part=(j.candidates?.[0]?.content?.parts||[]).find(x=>x.inlineData);
+   if(part){b64=part.inlineData.data;const mm=/rate=(\d+)/.exec(part.inlineData.mimeType||'');if(mm)rate=+mm[1];try{localStorage.setItem('kopru.ttsm',m)}catch(e){}break}}
+  if(!b64)throw 0;try{(await caches.open('kopru-tts')).put(id,new Response(JSON.stringify({d:b64,r:rate})))}catch(e){}}
+ const bin=atob(b64),n=bin.length>>1,ctx=actx();if(!ctx)throw 0;const buf=ctx.createBuffer(1,n,rate),ch=buf.getChannelData(0);
+ for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v>=32768)v-=65536;ch[i]=v/32768}
+ return new Promise(res=>{try{if(CUR)CUR.stop()}catch(e){}const src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);src.onended=res;CUR=src;src.start()})}
+function devSpeak(text,lang,slow){return new Promise(res=>{
  const code=lang==='tr'?'tr':'ar';loadV();
+ if(!('speechSynthesis' in window)){toast(L('noVoice'));res();return}
  const v=VOICES.find(x=>(x.lang||'').toLowerCase().replace('_','-').startsWith(code));
- if('speechSynthesis' in window&&v){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=slow?.55:.9;speechSynthesis.speak(u);return}catch(e){}}
- if(CTTS){CTTS.speak(text,{language:code,rate:slow?.7:1}).catch(()=>toast(L('noVoice')));return}
- if('speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=code==='tr'?'tr-TR':'ar-SA';u.rate=slow?.55:.9;speechSynthesis.speak(u)}catch(e){}
-  if(VOICES.length)toast(L('noVoice'));return}
- toast(L('noVoice'));
-}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else{u.lang=code==='tr'?'tr-TR':'ar-SA';if(VOICES.length)toast(L('noVoice'))}
+  u.rate=slow?.55:.9;u.onend=res;u.onerror=res;speechSynthesis.speak(u)}catch(e){res()}})}
+function speak(text,lang,slow){
+ return devSpeak(text,lang,slow)}
+let playing=false;
+async function playAll(btn){if(playing){playing=false;try{speechSynthesis.cancel()}catch(e){}try{if(CUR)CUR.stop()}catch(e){}return}
+ playing=true;btn.classList.add('on');actx();const ls=cur();
+ for(let i=0;i<ls.items.length&&playing;i++){V.i=i;render();const b2=document.querySelector('[data-act=playall]');if(b2)b2.classList.add('on');await speak(ls.items[i].say,ls.items[i].bl);await new Promise(r=>setTimeout(r,500))}
+ playing=false;const b3=document.querySelector('[data-act=playall]');if(b3)b3.classList.remove('on')}
 let tT=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),4200)}
 const norm=s=>String(s).toLocaleLowerCase(S.dir==='tr'?'tr':'ar').replace(/[ً-ْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[.,!?؟،:;"'«»()\-]/g,' ').replace(/\s+/g,' ').trim();
 let micHeard='',micCb=null,micOn=false;
@@ -372,10 +462,10 @@ function header(big){const LS=lessons(),d=LS.filter(x=>S.done[x.id]).length,pct=
  if(big){const nx=LS.findIndex((x,i)=>!S.done[x.id]&&isOpen(LS,i));
   extra=`<div class="hi"><div class="ring" style="--p:${pct}"><b>${pct}%</b></div><div><h2>${esc(L('hello'))}</h2><p>${d} / ${LS.length} ${esc(L('doneOf'))}</p></div></div>
   ${nx>=0?`<button class="cont" data-act="les" data-v="${nx}">${I.play}${esc(L('cont'))} ${esc(LS[nx].name)}</button>`:`<p style="margin:12px 0 0">${esc(L('allDone'))}</p>`}`}
- return `<div class="top"><div class="wrap"><div class="brand"><span>Köprü</span><span class="ar">جسر</span></div><div class="sub">${esc(L('tag'))}</div>${extra}</div></div>`}
+ return `<div class="top"><div class="wrap"><div class="brand"><span>Köprü</span><span class="ar">جسر</span><span class="as" dir="ltr">AŞ</span></div><div class="sub">${esc(L('tag'))}</div>${extra}</div></div>`}
 const LC=['#f97316','#eab308','#22c55e','#0ea5a4','#3b82f6','#a855f7'];
 const views={
-welcome(){return `<div class="top"><div class="wrap hero"><div><h1>Köprü <span class="ar">جسر</span></h1><p>عربي ⇄ Türkçe</p></div></div></div>
+welcome(){return `<div class="top"><div class="wrap hero"><div><h1>Köprü <span class="ar">جسر</span></h1><span class="as" dir="ltr" style="font-size:14px">AŞ</span><p>عربي ⇄ Türkçe</p></div></div></div>
  <div class="wrap"><button class="choice" data-act="dir" data-v="tr" dir="rtl" lang="ar"><b class="ar">أنا عربي</b>بدي أتعلّم اللغة التركية (المحكية)</button>
  <button class="choice" data-act="dir" data-v="ar" dir="ltr" lang="tr"><b>Türk’üm</b>Arapça (Fasih) öğrenmek istiyorum</button></div>`},
 level(){return header()+`<div class="wrap"><h2>${esc(L('lvQ'))}</h2>${L('lvO').map((o,i)=>`<button class="choice" data-act="lv" data-v="${i}"><b>${esc(o[0])}</b><span class="mut">${esc(o[1])}</span></button>`).join('')}
@@ -386,13 +476,13 @@ test(){const q=V.test,it=TESTS[S.dir][q.i];if(!q.opts)q.opts=shuf(it.o.map((o,j)
 home(){const LS=lessons(),names=L('levels');let h=header(1)+'<div class="wrap">';
  for(let lv=0;lv<6;lv++){const ls=LS.map((x,i)=>[x,i]).filter(([x])=>x.lv===lv);const dn=ls.filter(([x])=>S.done[x.id]).length;const nm=names[lv].split(' · ');
   h+=`<section class="lv" style="--c:${LC[lv]}"><div class="lvh"><span class="num">${lv}</span><div style="flex:1"><b>${esc(nm[1]||nm[0])}</b><small>${esc(nm[0])}${ls.length?' · '+dn+' '+esc(L('of'))+' '+ls.length:''}</small>${ls.length?`<div class="mini"><i style="width:${Math.round(dn/ls.length*100)}%"></i></div>`:''}</div></div>`;
-  if(!ls.length&&lv===5)h+=aiBox();else if(!ls.length)h+=`<div class="soon">${esc(L('soon'))}</div>`;
+  if(lv===4)h+=dlgBox();if(!ls.length&&lv===5)h+=aiBox();else if(!ls.length)h+=`<div class="soon">${esc(L('soon'))}</div>`;
   for(const [x,i] of ls){const o=isOpen(LS,i),d=S.done[x.id];
    h+=`<button class="les ${d?'done':o?'':'lock'}" data-act="les" data-v="${i}" ${o?'':'aria-disabled="true"'}><span class="ic">${d?I.ok:o?I.play:I.lock}</span><span>${esc(x.name)}</span><em>${x.items.length} · ${esc(d?L('done'):o?L('open'):L('lock'))}</em></button>`}
   h+='</section>'}
  return h+'</div>'},
-lesson(){const ls=cur(),i=V.i,it=ls.items[i],last=i===ls.items.length-1;
- return header()+`<div class="wrap"><h2>${esc(ls.name)}</h2>${card(it)}
+lesson(){const ls=cur(),i=V.i,it=ls.items[i],last=i===ls.items.length-1,isD=ls.dlg||/^d\d/.test(ls.id||'');
+ return header()+`<div class="wrap"><h2>${esc(ls.name)}</h2>${isD?`<p style="margin:-4px 0 12px"><button class="ib t" data-act="playall">${I.play}${esc(L('playAll'))}</button></p>`:''}${card(it)}
  <div class="pager"><button class="ghost" data-act="prev" ${i?'':'disabled'}>${esc(L('prev'))}</button><span class="cnt">${i+1} / ${ls.items.length}</span>
  ${last?`<button class="btn red" data-act="quiz">${esc(L('startQ'))}</button>`:`<button class="btn" data-act="next">${esc(L('next'))}</button>`}</div>
  <p style="margin-top:14px"><button class="ghost" data-act="quiz">${esc(L('startQ'))}</button></p></div>`},
@@ -417,7 +507,7 @@ trans(){const src=V.tsrc||S.dir,dst=src==='tr'?'ar':'tr';V.tsrc=src;
 chat(){const C=V.chat||(V.chat=loadChat());
  const msgs=C.map(m=>m.me?`<div class="msg me">${esc(m.t)}</div>`:`<div class="msg ai"><div class="tx ${S.dir==='ar'?'ar':''}" lang="${S.dir}" dir="${dl(S.dir)}">${esc(m.t)}</div>
   ${m.g&&m.g.length?`<div class="gloss" dir="${dl(S.dir)}" style="justify-content:flex-start">${m.g.map(([w,x])=>`<div class="chip"><b lang="${S.dir}" class="${S.dir==='ar'?'ar':''}">${esc(w)}</b><span>${esc(x)}</span></div>`).join('')}</div>`:''}
-  <div class="tl">${esc(m.tr||'')}</div>${m.fx?`<div class="fx"><b>${esc(L('fix'))}</b> ${sp(S.dir,m.fx)}${m.ex?'<br>'+esc(m.ex):''}</div>`:''}
+  <div class="tl">${esc(m.tr||'')}</div>${hkBox(m.t)}${m.fx?`<div class="fx"><b>${esc(L('fix'))}</b> ${sp(S.dir,m.fx)}${m.ex?'<br>'+esc(m.ex):''}</div>`:''}
   <div class="acts" style="justify-content:flex-start;margin-top:8px"><button class="ib t" data-act="say" data-t="${esc(m.t)}" data-l="${S.dir}">${I.spk}${esc(L('listen'))}</button><button class="ib" data-act="say" data-slow="1" data-t="${esc(m.t)}" data-l="${S.dir}">${I.slow}${esc(L('slow'))}</button></div></div>`).join('');
  return header()+`<div class="wrap"><h2>${esc(L('chatT'))}</h2>${SAMPLE?`<p class="mut">${esc(L('chatH'))}</p>
  ${C.length?'':`<div class="sugg">${L('sugg').map(x=>`<button data-act="csug" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
@@ -431,15 +521,41 @@ set(){return header()+`<div class="wrap set"><h2>${esc(L('setT'))}</h2>
  <h2 style="margin-top:26px">${esc(L('keyT'))}</h2>${GEMINI_KEY?`<p class="mut">${esc(L('keyBuilt'))}</p>`:''}<p class="mut">${esc(L('keyH'))}</p>
  <div class="trrow"><input id="key" type="password" dir="ltr" autocomplete="off" value="${esc(S.key||'')}" placeholder="AIza…" style="flex:1;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)"><button class="ghost" data-act="key">${esc(L('keySave'))}</button></div>
  <h2 style="margin-top:26px">${esc(L('inst'))}</h2><p>${esc(L('instA'))}</p><p>${esc(L('instI'))}</p><p>${esc(L('instP'))}</p></div>`}};
+const AN={'ا':['elif',''],'أ':['elif + hemze',"'"],'إ':['elif + hemze',"'"],'آ':['elif medde',"'â"],'ء':['hemze',"'"],'ؤ':['vav üstünde hemze',"'"],'ئ':['ye üstünde hemze',"'"],
+'ب':['be','b'],'ت':['te','t'],'ة':['tâ marbûta','t'],'ث':['se (peltek)','s'],'ج':['cim','c'],'ح':['ha (sert)','h'],'خ':['hı (kalın)','h'],'د':['dal','d'],'ذ':['zel (peltek)','z'],'ر':['ra','r'],'ز':['ze','z'],
+'س':['sin','s'],'ش':['şın','ş'],'ص':['sad (kalın)','s'],'ض':['dad (kalın)','d'],'ط':['tı (kalın)','t'],'ظ':['zı (kalın)','z'],'ع':['ayn',"'"],'غ':['gayn','ğ'],'ف':['fe','f'],'ق':['kaf (kalın)','k'],
+'ك':['kef','k'],'ل':['lam','l'],'م':['mim','m'],'ن':['nun','n'],'ه':['he','h'],'و':['vav','w'],'ي':['ye','y'],'ى':['elif maksûra','']};
+const HN={'\u064E':['fetha','a'],'\u0650':['kesra','i'],'\u064F':['damme','u'],'\u0652':['sükûn',''],'\u064B':['tenvin','an'],'\u064D':['tenvin','in'],'\u064C':['tenvin','un'],'\u0670':['küçük elif','â']};
+function hrk(text){
+ const out=[];
+ for(const w of String(text).split(/\s+/)){
+  const segs=[];for(const ch of w){if(/[\u064B-\u0652\u0670]/.test(ch)){if(segs.length)segs[segs.length-1].m+=ch}else if(AN[ch])segs.push({b:ch,m:''})}
+  if(!segs.length)continue;let pv='';const rows=[];
+  segs.forEach((g,i)=>{const [nm,c]=AN[g.b],sh=g.m.includes('\u0651'),vk=[...g.m].find(x=>HN[x]),v=vk?HN[vk]:null;let snd,ds;
+   if(v||sh){snd=(sh?c+c:c)+(v?v[1]:'');ds=nm+(sh?' + şedde':'')+(v?' + '+v[0]:'')}
+   else if(g.b==='ا'&&i>0&&segs[i-1].m.includes('\u064B')){snd='—';ds='elif: okunmaz (tenvin elifi)'}
+   else if((g.b==='ا'||g.b==='ى')&&pv==='a'){snd='â';ds=nm+': uzatma'}
+   else if(g.b==='و'&&pv==='u'){snd='û';ds='vav: uzatma'}
+   else if(g.b==='ي'&&pv==='i'){snd='î';ds='ye: uzatma'}
+   else if(g.b==='ا'&&i===0&&segs[1]&&segs[1].b==='ل'){snd='a';ds='elif: harf-i tarif (al-)'}
+   else if(g.b==='ل'&&i===1&&segs[0].b==='ا'&&segs[2]&&segs[2].m.includes('\u0651')){snd='—';ds='lam okunmaz (şemsî harf)'}
+   else if(g.b==='ا'&&i===0){snd='—';ds='bağlantı elifi'}
+   else{snd=c;ds=nm+': harekesiz'}
+   pv=v?v[1].charAt(0):(snd==='â'?'':pv);if(!v)pv='';rows.push([g.b+g.m,snd,ds])});
+  out.push([w,rows])}
+ return out}
+function hkBox(text){if(S.dir!=='ar'||!text||[...String(text)].filter(c=>AN[c]).length<2||String(text).includes('ـ'))return '';
+ const H=hrk(text);if(!H.length)return '';
+ return `<details class="hk"><summary>${esc(L('hrk'))}</summary>${H.map(([w,rows])=>`<div class="hkw"><div class="ar hkt" dir="rtl" lang="ar">${esc(w)}</div><div class="hkr" dir="rtl">${rows.map(([g,sn,ds])=>`<div class="hkc"><b class="ar" lang="ar">${esc(g)}</b><i dir="ltr">${esc(sn)}</i><span dir="ltr">${esc(ds)}</span></div>`).join('')}</div></div>`).join('')}</details>`}
 function card(it){
  const gl=it.gloss?`<div class="gloss" dir="${dl(it.bl)}">${it.gloss.map(([w,m])=>`<div class="chip"><b lang="${it.bl}" class="${it.bl==='ar'?'ar':''}">${esc(w)}</b><span lang="${nat()}" class="${nat()==='ar'?'ar':''}">${esc(m)}</span></div>`).join('')}</div>`:'';
  return `<div class="card">${it.pic?`<div class="pic">${esc(it.pic)}</div>`:''}
- <div class="big ${it.bl==='ar'?'ar':''}" lang="${it.bl}" dir="${dl(it.bl)}">${esc(it.big)}</div>
+ <div class="big ${it.bl==='ar'?'ar':''}${String(it.big).length>34?' long':''}" lang="${it.bl}" dir="${dl(it.bl)}">${esc(it.big)}</div>
  <div class="pron" lang="${it.pl}" dir="${dl(it.pl)}">${esc(it.pron||'')}</div>${gl}
  ${it.mean?`<div class="mean">= ${sp(nat(),it.mean)}</div>`:''}${it.note?`<div class="note">${esc(it.note)}</div>`:''}
  <div class="acts"><button class="ib" data-act="say" data-t="${esc(it.say)}" data-l="${it.bl}">${I.spk}${esc(L('listen'))}</button>
  <button class="ib t" data-act="say" data-slow="1" data-t="${esc(it.say)}" data-l="${it.bl}">${I.slow}${esc(L('slow'))}</button>
- ${DICT?`<button class="ib r" data-act="mic" data-l="${it.bl}" data-t="${esc(it.big)}">${I.mic}${esc(L('say'))}</button>`:''}</div><div class="heard" id="heard"></div></div>`}
+ ${DICT?`<button class="ib r" data-act="mic" data-l="${it.bl}" data-t="${esc(it.big)}">${I.mic}${esc(L('say'))}</button>`:''}</div><div class="heard" id="heard"></div>${hkBox(it.hk||it.big)}</div>`}
 function nav(){const n=$('#nav');if(!S.dir||S.level==null||V.view==='welcome'||V.view==='level'||V.view==='test'){n.classList.add('hide');return}
  const cur=V.view==='chat'?1:V.view==='trans'?2:V.view==='set'?3:0,lab=L('nav');n.classList.remove('hide');
  n.innerHTML=[['home',I.book],['chat',I.chat],['trans',I.tr],['set',I.gear]].map(([v,ic],i)=>`<button data-act="go" data-v="${v}" class="${i===cur?'on':''}">${ic}<span>${esc(lab[i])}</span></button>`).join('')}
@@ -459,7 +575,7 @@ async function translate(){
   <a href="${esc(g)}" target="_blank" rel="noopener">${esc(L('gt'))}</a></div>`};
  if(SAMPLE){out.innerHTML=`<p class="mut">${esc(L('wait'))}</p>`;
   try{const S1=src==='tr'?'Turkish (often colloquial everyday Turkish)':'Modern Standard Arabic',D1=dst==='tr'?'Turkish':'Arabic';
-   const r=await SAMPLE(`You help a language learner. Translate this ${S1} text into ${D1}. First give a strictly literal word-by-word gloss in ${D1}, in source order (for Turkish words with suffixes you may split them like "gel-iyor-um"). Then give the natural full translation in ${D1}. Finally, if the text has idioms, slang, religious, legal, business or other difficult terms, explain each briefly in ${D1} (empty array if none). Reply with JSON only, no extra text: {"words":[{"w":"source word","m":"literal meaning"}],"meaning":"natural translation","notes":[{"term":"term","explain":"short explanation"}]}\nText: """${txt}"""`,{modelTier:'quick'});
+   const r=await SAMPLE(`You help a language learner. Translate this ${S1} text into ${D1}. Write EVERY Arabic word (source and output) with full harakat (tashkeel). First give a strictly literal word-by-word gloss in ${D1}, in source order (for Turkish words with suffixes you may split them like "gel-iyor-um"). Then give the natural full translation in ${D1}. Finally, if the text has idioms, slang, religious, legal, business or other difficult terms, explain each briefly in ${D1} (empty array if none). Reply with JSON only, no extra text: {"words":[{"w":"source word","m":"literal meaning"}],"meaning":"natural translation","notes":[{"term":"term","explain":"short explanation"}]}\nText: """${txt}"""`,{modelTier:'quick'});
    const s=r.text,j=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1));
    show((j.words||[]).map(x=>[String(x.w),String(x.m)]),String(j.meaning||''),true,(j.notes||[]).map(x=>[String(x.term),String(x.explain)]));return}catch(e){toast(e&&e.msg?e.msg:L('aiErr'))}}
  const D=dict(src);show(txt.split(/\s+/).map(w=>[w,D[norm(w)]||'?']),'',false)}
@@ -479,6 +595,20 @@ function micClick(btn){
  try{REC=new SR();REC.lang=btn.dataset.l==='tr'?'tr-TR':'ar-SA';REC.interimResults=false;REC.maxAlternatives=1;REC.continuous=false;
   REC.onresult=e=>{micHeard=Array.from(e.results).map(r=>r[0].transcript).join(' ')};
   REC.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')toast(L('noMic'))};REC.onend=done;REC.start();btn.classList.add('on')}catch(e){REC=null;toast(L('noMic'))}}
+function dlgBox(){if(!SAMPLE)return '';
+ return `<p class="mut" style="margin:14px 0 8px">${esc(L('dlgIntro'))}</p><div class="sugg">${L('dlgTopics').map((t,i)=>`<button data-act="dg" data-v="${i}">${esc(t)}</button>`).join('')}</div>
+ <div class="trrow"><input id="dgown" placeholder="${esc(L('aiOwn'))}" style="flex:1;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)"><button class="ghost" data-act="dgown">${esc(L('aiGo'))}</button></div><p id="dgst" class="mut"></p>`}
+async function aiDialog(topic){
+ if(!SAMPLE||aiBusy)return;aiBusy=true;const st=$('#dgst');if(st){st.textContent=L('aiWait');st.scrollIntoView({block:'center'})}
+ const t=S.dir==='tr',nl=t?'Arabic':'Turkish';
+ const prompt=`You are an expert ${t?'Turkish':'Arabic'} teacher for native ${nl} speakers (learner level ${S.level??0} of 0-5). Write a natural, realistic dialogue of 8 lines between two people about: "${topic}". Use ${t?'natural everyday spoken Turkish':'correct Modern Standard Arabic with FULL harakat on every word'}, with fairly long, useful sentences (8-18 words each), the kind people really say. Write all Arabic with full harakat. For each line give: "speaker" (a short name or role in ${nl}), "text", "pron" (${t?'pronunciation written in Arabic letters with harakat':'Latin transliteration in Turkish spelling'}), "gloss" (literal word-by-word breakdown [[word, literal ${nl} meaning]]), "meaning" (natural ${nl} translation), "emoji" (one emoji). Reply with JSON only: {"lines":[{"speaker":"","text":"","pron":"","gloss":[["",""]],"meaning":"","emoji":""}]}`;
+ try{const r=await SAMPLE(prompt);const s=r.text,j=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1));const bl=S.dir;
+  const items=(j.lines||[]).filter(x=>x&&x.text&&x.meaning).map(x=>{const g=Array.isArray(x.gloss)?x.gloss.filter(Array.isArray).map(p=>[String(p[0]??''),String(p[1]??'')]):null;
+   return{pic:String(x.emoji||'').slice(0,8),big:String(x.text),bl,pron:String(x.pron||''),pl:bl==='tr'?'ar':'tr',gloss:g&&g.length?g:null,mean:String(x.meaning),note:String(x.speaker||''),say:String(x.text),
+   qz:{pic:String(x.emoji||'').slice(0,8),q:String(x.text),ql:bl,a:String(x.meaning),al:nat(),say:String(x.text),kind:'qMean'}}});
+  if(items.length<4)throw 0;V={view:'lesson',ai:{name:topic,items,dlg:1},i:0};render()}
+ catch(e){const s2=$('#dgst');if(s2)s2.textContent=e&&e.msg?e.msg:L('aiErr')}
+ finally{aiBusy=false}}
 function aiBox(){if(!SAMPLE)return `<div class="soon">${esc(L('aiNo'))}</div>`;
  return `<p class="mut" style="margin:4px 0 8px">${esc(L('aiIntro'))}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">${L('aiTopics').map((t,i)=>`<button class="les" style="margin:0" data-act="ai" data-v="${i}"><span>${esc(t)}</span></button>`).join('')}</div>
  <div class="trrow"><input id="aiown" placeholder="${esc(L('aiOwn'))}" style="flex:1;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)"><button class="ghost" data-act="aiown">${esc(L('aiGo'))}</button></div><p id="aist" class="mut"></p>`}
@@ -487,7 +617,7 @@ async function aiLesson(topic,btn){
  if(!SAMPLE||aiBusy)return;aiBusy=true;const st=$('#aist');if(st){st.textContent=L('aiWait');st.scrollIntoView({block:'center'})}
  const t=S.dir==='tr';
  const prompt=t
- ?`You are an expert teacher of Turkish for native Arabic speakers. Topic: "${topic}". Give 8 strong, advanced, genuinely common terms or expressions Turks really use about this topic (everyday spoken Turkish when natural). Be accurate. For each give: "term" (Turkish), "pron" (how to pronounce it written in Arabic letters with harakat), "gloss" (literal word-by-word breakdown as an array of [part, literal Arabic meaning]; split suffixes like "gel-iyor-um"), "meaning" (natural Arabic meaning), "example" (a short natural Turkish sentence using it), "exampleMeaning" (its Arabic translation), "emoji" (one emoji that pictures it).`
+ ?`You are an expert teacher of Turkish for native Arabic speakers. Topic: "${topic}". Give 8 strong, advanced, genuinely common terms or expressions Turks really use about this topic (everyday spoken Turkish when natural). Be accurate. Write all Arabic with full harakat. For each give: "term" (Turkish), "pron" (how to pronounce it written in Arabic letters with harakat), "gloss" (literal word-by-word breakdown as an array of [part, literal Arabic meaning]; split suffixes like "gel-iyor-um"), "meaning" (natural Arabic meaning), "example" (a short natural Turkish sentence using it), "exampleMeaning" (its Arabic translation), "emoji" (one emoji that pictures it).`
  :`You are an expert teacher of Modern Standard Arabic (Fusha) for native Turkish speakers. Topic: "${topic}". Give 8 strong, advanced, genuinely common Fusha terms or expressions about this topic. Be accurate and write ALL Arabic with full harakat. For each give: "term" (Arabic with harakat), "pron" (Latin transliteration using Turkish spelling), "gloss" (literal word-by-word breakdown as an array of [Arabic word, literal Turkish meaning]), "meaning" (natural Turkish meaning), "example" (a short Fusha sentence with harakat using it), "exampleMeaning" (its Turkish translation), "emoji" (one emoji that pictures it).`;
  try{const r=await SAMPLE(prompt+` Reply with JSON only, no extra text: {"items":[{"term":"","pron":"","gloss":[["",""]],"meaning":"","example":"","exampleMeaning":"","emoji":""}]}`,{modelTier:'default'});
   const s=r.text,j=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1));const n=nat(),bl=S.dir;
@@ -506,7 +636,7 @@ async function chatSend(text){
  V.chat=V.chat||loadChat();V.chat.push({me:1,t:text});saveChat();render();const st=$('#cst');if(st)st.textContent='…';
  const t=S.dir==='tr',lang=t?'everyday spoken Turkish':'Modern Standard Arabic (Fusha) with full harakat',nl=t?'Arabic':'Turkish';
  const hist=V.chat.slice(-12).map(m=>(m.me?'Learner: ':'Tutor: ')+m.t).join('\n');
- const prompt=`You are "Köprü", a warm, patient ${t?'Turkish':'Arabic'} tutor chatting with a native ${nl} speaker who is learning ${t?'Turkish':'Arabic'} (level ${S.level??0} on a 0-5 scale). The learner may write in ${nl} or ${t?'Turkish':'Arabic'} and may talk or ask about ANY topic. Reply in ${lang}, naturally, 1-3 short sentences fitted to the level, answering what they said or asked and usually ending with a simple question to keep the conversation going. Also give: "translation" = ${nl} translation of your reply; "gloss" = literal word-by-word breakdown of your reply as [[word, literal ${nl} meaning]]; if the learner's LAST message was written in ${t?'Turkish':'Arabic'} and has mistakes, "correction" = the corrected sentence and "explain" = a very short ${nl} explanation, otherwise both empty strings.
+ const prompt=`You are "Köprü", a warm, patient ${t?'Turkish':'Arabic'} tutor chatting with a native ${nl} speaker who is learning ${t?'Turkish':'Arabic'} (level ${S.level??0} on a 0-5 scale). The learner may write in ${nl} or ${t?'Turkish':'Arabic'} and may talk or ask about ANY topic. Reply in ${lang}, naturally (write every Arabic word in your reply, translation and gloss with full harakat), 1-3 short sentences fitted to the level, answering what they said or asked and usually ending with a simple question to keep the conversation going. Also give: "translation" = ${nl} translation of your reply; "gloss" = literal word-by-word breakdown of your reply as [[word, literal ${nl} meaning]]; if the learner's LAST message was written in ${t?'Turkish':'Arabic'} and has mistakes, "correction" = the corrected sentence and "explain" = a very short ${nl} explanation, otherwise both empty strings.
 Conversation so far:
 ${hist}
 Reply with JSON only: {"reply":"","translation":"","gloss":[["",""]],"correction":"","explain":""}`;
@@ -538,6 +668,10 @@ document.addEventListener('click',e=>{
  else if(a==='go'){V={view:v,tsrc:S.dir};render();if(v==='chat'){const c=$('#chat');if(c&&c.lastElementChild)c.lastElementChild.scrollIntoView({block:'start'})}}
  else if(a==='csend'){const i=$('#cin');chatSend(i&&i.value)}
  else if(a==='csug')chatSend(b.dataset.t)
+ else if(a==='dg')aiDialog(L('dlgTopics')[+v])
+ else if(a==='dgown'){const t=($('#dgown').value||'').trim();if(t)aiDialog(t)}
+ else if(a==='playall')playAll(b)
+ else if(a==='aivoice'){S.ttsAI=b.checked;save()}
  else if(a==='cnew'){V.chat=[];saveChat();render()}
  else if(a==='cmic')chatMic(b)
  else if(a==='tgo')translate()
