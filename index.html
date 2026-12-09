@@ -354,6 +354,88 @@ const DAR4=[
 {pic:'🚗',t:'أَعْمَلُ فِي تِجَارَةِ السَّيَّارَاتِ. لُغَتُكَ الْعَرَبِيَّةُ جَيِّدَةٌ! أَيْنَ تَعَلَّمْتَهَا؟',p:'a\'malu fî ticârati\'s-sayyârât. lugatuka\'l-\'arabiyyatu cayyida! ayna ta\'allamtahâ?',w:[['أَعْمَلُ','çalışıyorum'],['فِي','-de'],['تِجَارَةِ','ticaret'],['السَّيَّارَاتِ','arabalar'],['لُغَتُكَ','dilin'],['الْعَرَبِيَّةُ','Arapça'],['جَيِّدَةٌ','iyi'],['أَيْنَ','nerede'],['تَعَلَّمْتَهَا','onu öğrendin']],m:'Araba ticaretinde çalışıyorum. Arapçan iyi! Nerede öğrendin?',n:'Ahmet'},
 {pic:'📱',t:'أَتَعَلَّمُهَا مِنْ تَطْبِيقٍ اسْمُهُ «كُوبْرُو».',p:'ata\'allamuhâ min tatbîkini-smuhu «Köprü».',w:[['أَتَعَلَّمُهَا','onu öğreniyorum'],['مِنْ','-den'],['تَطْبِيقٍ','uygulama'],['اسْمُهُ','adı'],['كُوبْرُو','Köprü']],m:'Köprü adında bir uygulamadan öğreniyorum.',n:'Mehmet'},
 {pic:'🍵',t:'رَائِعٌ! هَيَّا نَشْرَبُ الشَّايَ مَعًا.',p:'râ\'i\'un! hayyâ naşrabu\'ş-şâya ma\'an.',w:[['رَائِعٌ','harika'],['هَيَّا','hadi'],['نَشْرَبُ','içelim'],['الشَّايَ','çay'],['مَعًا','birlikte']],m:'Harika! Hadi birlikte çay içelim.',n:'Ahmet'}];
+W.days=[['📅','Pazartesi','پَازَارْتِسِي','الِاثْنَيْنُ','al-isnayn','الاثنين','Pazartesi'],['📅','Salı','سَالِ','الثُّلَاثَاءُ',"as-sulâsâ'",'الثلاثاء','Salı'],['📅','Çarşamba','تْشَارْشَامْبَا','الْأَرْبِعَاءُ',"al-arbi'â'",'الأربعاء','Çarşamba'],
+['📅','Perşembe','پِرْشِمْبِه','الْخَمِيسُ','al-hamîs','الخميس','Perşembe'],['🕌','Cuma','جُومَا','الْجُمُعَةُ',"al-cumu'a",'الجمعة','Cuma'],['📅','Cumartesi','جُومَارْتِسِي','السَّبْتُ','as-sabt','السبت','Cumartesi'],['☀️','Pazar','پَازَار','الْأَحَدُ','al-ahad','الأحد','Pazar'],
+['👉','bugün','بُوگُون','الْيَوْمَ','al-yawm','اليوم','bugün'],['⏭️','yarın','يَارِن','غَدًا','ğadan','غداً (بكرا)','yarın'],['⏮️','dün','دُون','أَمْسِ','amsi','أمس (مبارح)','dün']];
+W.months=[['❄️','Ocak','أُوجَاك','يَنَايِرُ','yanâyir','يناير (كانون الثاني)','Ocak'],['🌨️','Şubat','شُوبَات','فِبْرَايِرُ','fibrâyir','فبراير (شباط)','Şubat'],['🌱','Mart','مَارْت','مَارِسُ','mâris','مارس (آذار)','Mart'],
+['🌷','Nisan','نِيسَان','أَبْرِيلُ','abrîl','أبريل (نيسان)','Nisan'],['🌼','Mayıs','مَايِس','مَايُو','mâyû','مايو (أيار)','Mayıs'],['☀️','Haziran','هَازِيرَان','يُونْيُو','yûnyû','يونيو (حزيران)','Haziran'],
+['🏖️','Temmuz','تِمُّوز','يُولْيُو','yûlyû','يوليو (تموز)','Temmuz'],['🌻','Ağustos','آوُسْتُوس','أَغُسْطُسُ','ağustus','أغسطس (آب)','Ağustos'],['🍂','Eylül','إِيْلُول','سِبْتَمْبِرُ','sibtambir','سبتمبر (أيلول)','Eylül'],
+['🍁','Ekim','إِكِيم','أُكْتُوبَرُ','uktûbar','أكتوبر (تشرين الأول)','Ekim'],['🌧️','Kasım','كَاسِم','نُوفَمْبِرُ','nûfambir','نوفمبر (تشرين الثاني)','Kasım'],['⛄','Aralık','أَرَالِك','دِيسَمْبِرُ','dîsambir','ديسمبر (كانون الأول)','Aralık']];
+W.time=[['🕐','saat','سَاعَت','سَاعَةٌ',"sâ'a",'ساعة','saat'],['⏱️','dakika','دَاكِيكَا','دَقِيقَةٌ','dakîka','دقيقة','dakika'],['🌅','sabah','سَابَاه','صَبَاحٌ','sabâh','صباح','sabah'],
+['🌇','akşam','أَكْشَام','مَسَاءٌ',"masâ'",'مساء','akşam'],['🌙','gece','گِجِه','لَيْلٌ','layl','ليل','gece'],['⚡','şimdi','شِمْدِي','الْآنَ','al-âna','الآن (هلأ)','şimdi'],
+['⏳','sonra','سُونْرَا','لَاحِقًا','lâhikan','لاحقاً (بعدين)','sonra'],['🗓️','hafta','هَافْتَا','أُسْبُوعٌ',"usbû'",'أسبوع','hafta'],['📆','ay','آي','شَهْرٌ','şahr','شهر','ay'],['🎆','yıl','يِل','سَنَةٌ','sana','سنة','yıl']];
+const RTR=[
+{pic:'🤝',t:'Selamün aleyküm.',p:'سِلَامُون أَلَيْكُم',w:[['Selamün','السلام'],['aleyküm','عليكم']],m:'السلام عليكم.'},
+{pic:'🤝',t:'Aleyküm selam.',p:'أَلَيْكُم سِلَام',w:[['Aleyküm','عليكم'],['selam','السلام']],m:'وعليكم السلام.'},
+{pic:'🤲',t:'İnşallah.',p:'إِنْشَالَّه',w:[['İnşallah','إن شاء الله']],m:'إن شاء الله.'},
+{pic:'✨',t:'Maşallah!',p:'مَاشَالَّه',w:[['Maşallah','ما شاء الله']],m:'ما شاء الله!',n:'بيقولوها كتير للمدح'},
+{pic:'🙏',t:'Elhamdülillah.',p:'إِلْهَمْدُولِيلَّاه',w:[['Elhamdülillah','الحمد لله']],m:'الحمد لله.'},
+{pic:'💚',t:'Allah razı olsun.',p:'أَلَّاه رَازِ أُولْسُون',w:[['Allah','الله'],['razı','راضٍ'],['olsun','ليكن']],m:'الله يرضى عليك (جزاك الله خيراً).'},
+{pic:'🕌',t:'Hayırlı cumalar.',p:'هَايِرْلِ جُومَالَر',w:[['Hayırlı','مباركة'],['cuma-lar','جمعة-ات']],m:'جمعة مباركة.'},
+{pic:'🕋',t:'Allah kabul etsin.',p:'أَلَّاه كَابُول إِتْسِين',w:[['Allah','الله'],['kabul etsin','ليتقبّل']],m:'تقبّل الله.'},
+{pic:'💪',t:'Kolay gelsin.',p:'كُولَاي گِلْسِين',w:[['Kolay','سهل'],['gelsin','ليأتِ']],m:'الله يعطيك العافية.',n:'بتنقال لأي حدا عم يشتغل'},
+{pic:'🤒',t:'Geçmiş olsun.',p:'گِتْشْمِيش أُولْسُون',w:[['Geçmiş','ماضٍ / زائل'],['olsun','ليكن']],m:'سلامتك.'},
+{pic:'👋',t:'Allah’a emanet ol.',p:'أَلَّاها إِمَانِت أُول',w:[['Allah’a','لله'],['emanet','أمانة'],['ol','كُن']],m:'في أمان الله.'},
+{pic:'🍽️',t:'Afiyet olsun.',p:'آفِيِت أُولْسُون',w:[['Afiyet','عافية'],['olsun','لتكن']],m:'صحتين وهنا.'}];
+const RAR=[
+{pic:'🤝',t:'السَّلَامُ عَلَيْكُمْ.',p:"as-salâmu 'alaykum",w:[['السَّلَامُ','selam'],['عَلَيْكُمْ','üzerinize']],m:'Selamün aleyküm.'},
+{pic:'🤝',t:'وَعَلَيْكُمُ السَّلَامُ.',p:"wa 'alaykumu's-salâm",w:[['وَعَلَيْكُمُ','ve üzerinize'],['السَّلَامُ','selam']],m:'Aleyküm selam.'},
+{pic:'🤲',t:'إِنْ شَاءَ اللَّهُ.',p:"in şâ'a'llâh",w:[['إِنْ','eğer'],['شَاءَ','dilerse'],['اللَّهُ','Allah']],m:'İnşallah.'},
+{pic:'✨',t:'مَا شَاءَ اللَّهُ!',p:"mâ şâ'a'llâh",w:[['مَا','ne'],['شَاءَ','diledi'],['اللَّهُ','Allah']],m:'Maşallah!'},
+{pic:'🙏',t:'الْحَمْدُ لِلَّهِ.',p:"al-hamdu li'llâh",w:[['الْحَمْدُ','hamd'],['لِلَّهِ','Allah’a']],m:'Elhamdülillah.'},
+{pic:'💚',t:'جَزَاكَ اللَّهُ خَيْرًا.',p:"cazâka'llâhu hayran",w:[['جَزَاكَ','seni ödüllendirsin'],['اللَّهُ','Allah'],['خَيْرًا','hayırla']],m:'Allah razı olsun.'},
+{pic:'🕌',t:'جُمُعَةٌ مُبَارَكَةٌ.',p:"cumu'atun mubâraka",w:[['جُمُعَةٌ','cuma'],['مُبَارَكَةٌ','mübarek']],m:'Hayırlı cumalar.'},
+{pic:'🕋',t:'تَقَبَّلَ اللَّهُ.',p:"takabbala'llâh",w:[['تَقَبَّلَ','kabul etsin'],['اللَّهُ','Allah']],m:'Allah kabul etsin.'},
+{pic:'💪',t:'أَعَانَكَ اللَّهُ.',p:"a'ânaka'llâh",w:[['أَعَانَكَ','sana yardım etsin'],['اللَّهُ','Allah']],m:'Kolay gelsin.',n:'Çalışan birine söylenir'},
+{pic:'🤒',t:'شَفَاكَ اللَّهُ.',p:"şafâka'llâh",w:[['شَفَاكَ','sana şifa versin'],['اللَّهُ','Allah']],m:'Allah şifa versin / Geçmiş olsun.'},
+{pic:'👋',t:'فِي أَمَانِ اللَّهِ.',p:"fî amâni'llâh",w:[['فِي','-de'],['أَمَانِ','emanet'],['اللَّهِ','Allah']],m:'Allah’a emanet ol.'},
+{pic:'🍽️',t:'بِسْمِ اللَّهِ.',p:"bismi'llâh",w:[['بِسْمِ','adıyla'],['اللَّهِ','Allah']],m:'Bismillah.',n:'Yemeğe ve her işe başlarken söylenir'}];
+const PTR=[
+{pic:'✅',t:'Dün okula gittim.',p:'دُون أُوكُولَا گِيتِّيم',w:[['Dün','أمس'],['okul-a','المدرسة-إلى'],['git-ti-m','ذهب-(ماضي)-أنا']],m:'ذهبتُ إلى المدرسة أمس.',n:'الماضي: -dı / -di / -du / -dü + الشخص'},
+{pic:'🍽️',t:'Yemek yedin mi?',p:'يِمِك يِدِين مِي؟',w:[['Yemek','طعام'],['ye-di-n','أكل-(ماضي)-أنت'],['mi','هل']],m:'هل أكلتَ؟'},
+{pic:'📖',t:'O kitabı okudu.',p:'أُو كِيتَابِ أُوكُودُو',w:[['O','هو / هي'],['kitab-ı','الكتاب'],['oku-du','قرأ-(ماضي)']],m:'هو قرأ الكتاب.'},
+{pic:'🙅',t:'Biz görmedik.',p:'بِز گُورْمِدِيك',w:[['Biz','نحن'],['gör-me-di-k','رأى-لا-(ماضي)-نحن']],m:'نحن لم نرَ.'},
+{pic:'🔮',t:'Yarın geleceğim.',p:'يَارِن گِلِجِيِم',w:[['Yarın','غداً'],['gel-eceğ-im','يأتي-(مستقبل)-أنا']],m:'سآتي غداً.',n:'المستقبل: -ecek / -acak + الشخص'},
+{pic:'📞',t:'Seni arayacağım.',p:'سِنِي أَرَايَاجَام',w:[['Seni','إيّاك'],['ara-yacağ-ım','يتصل-(مستقبل)-أنا']],m:'سأتصل بك.'},
+{pic:'✈️',t:'Onlar Türkiye’ye gidecekler.',p:'أُونْلَار تُورْكِيِيِه گِيدِجِكْلِر',w:[['Onlar','هم'],['Türkiye’ye','إلى تركيا'],['gid-ecek-ler','يذهب-(مستقبل)-هم']],m:'سيذهبون إلى تركيا.'},
+{pic:'❓',t:'Ne zaman döneceksin?',p:'نِه زَمَان دُونِجِكْسِين؟',w:[['Ne zaman','متى'],['dön-ecek-sin','يرجع-(مستقبل)-أنت']],m:'متى سترجع؟'}];
+const PAR=[
+{pic:'✅',t:'ذَهَبْتُ إِلَى الْمَدْرَسَةِ أَمْسِ.',p:"zahabtu ila'l-madrasati amsi",w:[['ذَهَبْتُ','gittim'],['إِلَى','-e'],['الْمَدْرَسَةِ','okul'],['أَمْسِ','dün']],m:'Dün okula gittim.',n:'Geçmiş zaman: fiilin sonuna kişi eki gelir: ـتُ ben, ـتَ sen, ـنَا biz'},
+{pic:'🍽️',t:'هَلْ أَكَلْتَ؟',p:'hal akalta?',w:[['هَلْ','mi'],['أَكَلْتَ','yedin']],m:'Yemek yedin mi?'},
+{pic:'📖',t:'قَرَأَ الْكِتَابَ.',p:"kara'a'l-kitâb",w:[['قَرَأَ','okudu'],['الْكِتَابَ','kitabı']],m:'O kitabı okudu.'},
+{pic:'🙅',t:'لَمْ نَرَ شَيْئًا.',p:"lam nara şay'an",w:[['لَمْ','-me (geçmiş)'],['نَرَ','görüyoruz'],['شَيْئًا','bir şey']],m:'Hiçbir şey görmedik.',n:'Geçmişin olumsuzu: لَمْ + şimdiki zaman fiili'},
+{pic:'🔮',t:'سَآتِي غَدًا.',p:'sa-âtî ğadan',w:[['سَآتِي','geleceğim (سَـ = gelecek)'],['غَدًا','yarın']],m:'Yarın geleceğim.',n:'Gelecek zaman: fiilin başına سَـ ya da سَوْفَ'},
+{pic:'📞',t:'سَأَتَّصِلُ بِكَ.',p:'sa-attasilu bik',w:[['سَأَتَّصِلُ','arayacağım'],['بِكَ','seni']],m:'Seni arayacağım.'},
+{pic:'✈️',t:'سَوْفَ يُسَافِرُونَ إِلَى تُرْكِيَا.',p:'sawfa yusâfirûna ilâ turkiyâ',w:[['سَوْفَ','-ecek'],['يُسَافِرُونَ','yolculuk ediyorlar'],['إِلَى','-e'],['تُرْكِيَا','Türkiye']],m:'Türkiye’ye gidecekler.'},
+{pic:'❓',t:'مَتَى سَتَرْجِعُ؟',p:"matâ satarci'u?",w:[['مَتَى','ne zaman'],['سَتَرْجِعُ','döneceksin']],m:'Ne zaman döneceksin?'}];
+const DTR5=[
+{pic:'🩺',t:'Geçmiş olsun, şikâyetiniz ne?',p:'گِتْشْمِيش أُولْسُون، شِيكَايِتِينِز نِه؟',w:[['Geçmiş olsun','سلامتك'],['şikâyet-iniz','شكوى-كم'],['ne','ما']],m:'سلامتك، شو شكواك؟',n:'الطبيب'},
+{pic:'🤒',t:'Üç gündür başım ağrıyor ve ateşim var.',p:'أُوتْش گُونْدُور بَاشِم آرِيُور ڤِه آتِشِم ڤَار',w:[['Üç','ثلاثة'],['gün-dür','يوم-منذ'],['baş-ım','رأس-ي'],['ağrıyor','يؤلم'],['ve','و'],['ateş-im','حرارة-ي'],['var','يوجد']],m:'من تلات أيام راسي بيوجعني وعندي حرارة.',n:'المريض'},
+{pic:'🌡️',t:'Bir bakalım. Ateşiniz biraz yüksek, grip olmuşsunuz.',p:'بِر بَاكَالِم. آتِشِينِز بِرَاز يُوكْسِك، گْرِيپ أُولْمُوشْسُونُز',w:[['Bir bakalım','خلّينا نشوف'],['Ateş-iniz','حرارتك'],['biraz','قليلاً'],['yüksek','مرتفعة'],['grip','انفلونزا'],['olmuşsunuz','صرتَ']],m:'خلّينا نشوف. حرارتك عالية شوي، معك انفلونزا.',n:'الطبيب'},
+{pic:'💊',t:'Size ilaç yazıyorum, günde iki kez için.',p:'سِيزِه إِيلَاتْش يَازِيُورُم، گُونْدِه إِكِي كِز إِيتْشِين',w:[['Size','لكم'],['ilaç','دواء'],['yazıyorum','أكتب'],['gün-de','يوم-في'],['iki kez','مرتين'],['için','اشربوا']],m:'رح أكتبلك دوا، اشربه مرتين باليوم.',n:'الطبيب'},
+{pic:'🏢',t:'Teşekkür ederim doktor bey. İşe gidebilir miyim?',p:'تِشِكُّور إِدِرِيم دُوكْتُور بَيْ. إِيشِه گِيدِبِيلِير مِيِيم؟',w:[['Teşekkür ederim','أشكرك'],['doktor bey','حضرة الدكتور'],['İş-e','العمل-إلى'],['gidebilir miyim','هل أستطيع الذهاب']],m:'شكراً دكتور. بقدر أروح على الشغل؟',n:'المريض'},
+{pic:'🛌',t:'İki gün evde dinlenin, bol su için.',p:'إِكِي گُون إِڤْدِه دِينْلِنِين، بُول سُو إِيتْشِين',w:[['İki gün','يومين'],['ev-de','البيت-في'],['dinlenin','ارتاحوا'],['bol','كثير'],['su','ماء'],['için','اشربوا']],m:'ارتاح يومين بالبيت، واشرب مي كتير.',n:'الطبيب'}];
+const DAR5=[
+{pic:'🩺',t:'سَلَامَتُكَ، مِمَّ تَشْكُو؟',p:'salâmatuka, mimma taşkû?',w:[['سَلَامَتُكَ','geçmiş olsun'],['مِمَّ','neden'],['تَشْكُو','şikâyet ediyorsun']],m:'Geçmiş olsun, şikâyetiniz ne?',n:'Doktor'},
+{pic:'🤒',t:'رَأْسِي يُؤْلِمُنِي مُنْذُ ثَلَاثَةِ أَيَّامٍ، وَعِنْدِي حُمَّى.',p:"ra'sî yu'limunî munzu salâsati ayyâm, wa 'indî hummâ.",w:[['رَأْسِي','başım'],['يُؤْلِمُنِي','beni ağrıtıyor'],['مُنْذُ','-den beri'],['ثَلَاثَةِ','üç'],['أَيَّامٍ','gün'],['وَعِنْدِي','ve bende var'],['حُمَّى','ateş']],m:'Üç gündür başım ağrıyor ve ateşim var.',n:'Hasta'},
+{pic:'🌡️',t:'دَعْنِي أَفْحَصْكَ. حَرَارَتُكَ مُرْتَفِعَةٌ قَلِيلًا، عِنْدَكَ زُكَامٌ.',p:"da'nî afhaska. harâratuka murtafi'atun kalîlan, 'indaka zukâm.",w:[['دَعْنِي','izin ver'],['أَفْحَصْكَ','seni muayene edeyim'],['حَرَارَتُكَ','ateşin'],['مُرْتَفِعَةٌ','yüksek'],['قَلِيلًا','biraz'],['عِنْدَكَ','sende var'],['زُكَامٌ','nezle / grip']],m:'Bir bakayım. Ateşin biraz yüksek, gribe yakalanmışsın.',n:'Doktor'},
+{pic:'💊',t:'سَأَكْتُبُ لَكَ دَوَاءً، خُذْهُ مَرَّتَيْنِ فِي الْيَوْمِ.',p:"sa-aktubu laka dawâ'an, huzhu marratayni fi'l-yawm.",w:[['سَأَكْتُبُ','yazacağım'],['لَكَ','sana'],['دَوَاءً','ilaç'],['خُذْهُ','onu al'],['مَرَّتَيْنِ','iki kez'],['فِي','-de'],['الْيَوْمِ','gün']],m:'Sana ilaç yazacağım, günde iki kez al.',n:'Doktor'},
+{pic:'🏢',t:'شُكْرًا يَا دُكْتُورُ. هَلْ أَسْتَطِيعُ الذَّهَابَ إِلَى الْعَمَلِ؟',p:"şukran yâ duktûr. hal astatî'u'z-zahâba ila'l-'amal?",w:[['شُكْرًا','teşekkürler'],['يَا دُكْتُورُ','doktor bey'],['هَلْ','mi'],['أَسْتَطِيعُ','yapabilirim'],['الذَّهَابَ','gitmek'],['إِلَى','-e'],['الْعَمَلِ','iş']],m:'Teşekkürler doktor bey. İşe gidebilir miyim?',n:'Hasta'},
+{pic:'🛌',t:'اِرْتَحْ فِي الْبَيْتِ يَوْمَيْنِ، وَاشْرَبْ مَاءً كَثِيرًا.',p:"irtah fi'l-bayti yawmayn, waşrab mâ'an kasîran.",w:[['اِرْتَحْ','dinlen'],['فِي','-de'],['الْبَيْتِ','ev'],['يَوْمَيْنِ','iki gün'],['وَاشْرَبْ','ve iç'],['مَاءً','su'],['كَثِيرًا','çok']],m:'İki gün evde dinlen ve bol su iç.',n:'Doktor'}];
+const DTR6=[
+{pic:'🚗',t:'Merhaba, bu araba satılık mı?',p:'مِرْهَبَا، بُو أَرَابَا سَاتِلِك مِي؟',w:[['Merhaba','مرحباً'],['bu','هذه'],['araba','سيارة'],['satılık','للبيع'],['mı','هل']],m:'مرحبا، هالسيارة للبيع؟',n:'الزبون'},
+{pic:'📋',t:'Evet, 2020 model, kilometresi altmış bin.',p:'إِڤِت، إِكِي بِين يِرْمِي مُودِل، كِيلُومِتْرِسِي أَلْتْمِيش بِين',w:[['Evet','نعم'],['model','موديل'],['kilometre-si','عدّاد-ها'],['altmış','ستين'],['bin','ألف']],m:'أيوا، موديل 2020، ماشية ستين ألف كيلو.',n:'البائع'},
+{pic:'💰',t:'Fiyatı ne kadar? Biraz indirim yapar mısınız?',p:'فِيَاتِ نِه كَدَار؟ بِرَاز إِنْدِيرِيم يَاپَار مِسِنِز؟',w:[['Fiyat-ı','سعر-ها'],['ne kadar','كم'],['Biraz','قليلاً'],['indirim','تخفيض'],['yapar mısınız','هل تعملون']],m:'قديش سعرها؟ بتنزّل شوي؟',n:'الزبون'},
+{pic:'🤝',t:'Normalde sekiz yüz bin, size yedi yüz elli bine veririm.',p:'نُورْمَالْدِه سِكِيز يُوز بِين، سِيزِه يِدِي يُوز إِلِّي بِينِه ڤِرِيرِيم',w:[['Normalde','عادةً'],['sekiz yüz bin','ثمانمئة ألف'],['size','لكم'],['yedi yüz elli','سبعمئة وخمسين'],['bin-e','ألف-بـ'],['veririm','أعطي']],m:'سعرها العادي تمنمية ألف، إلك بعطيك ياها بسبعمية وخمسين.',n:'البائع'},
+{pic:'🔧',t:'Önce bir test sürüşü yapabilir miyim?',p:'أُونْجِه بِر تِسْت سُورُوشُو يَاپَابِيلِير مِيِيم؟',w:[['Önce','أولاً'],['bir','واحد'],['test sürüşü','تجربة قيادة'],['yapabilir miyim','هل أستطيع أن أعمل']],m:'بقدر أجرّبها أول؟',n:'الزبون'},
+{pic:'🔑',t:'Tabii, buyurun anahtar. Şimdiden hayırlı olsun!',p:'تَابِيي، بُويُورُن أَنَاهْتَار. شِمْدِيدِن هَايِرْلِ أُولْسُون',w:[['Tabii','طبعاً'],['buyurun','تفضّل'],['anahtar','المفتاح'],['Şimdiden','من الآن'],['hayırlı olsun','مبروك']],m:'أكيد، تفضّل المفتاح. مبروك من هلأ!',n:'البائع'}];
+const DAR6=[
+{pic:'🚗',t:'مَرْحَبًا، هَلْ هَذِهِ السَّيَّارَةُ لِلْبَيْعِ؟',p:"marhaban, hal hâzihi's-sayyâratu li'l-bay'?",w:[['مَرْحَبًا','merhaba'],['هَلْ','mi'],['هَذِهِ','bu'],['السَّيَّارَةُ','araba'],['لِلْبَيْعِ','satılık']],m:'Merhaba, bu araba satılık mı?',n:'Müşteri'},
+{pic:'📋',t:'نَعَمْ، مُودِيلُ أَلْفَيْنِ وَعِشْرِينَ، وَقَطَعَتْ سِتِّينَ أَلْفَ كِيلُومِتْرٍ.',p:"na'am, mûdîlu alfayni wa 'işrîn, wa kata'at sittîna alfa kîlûmitr.",w:[['نَعَمْ','evet'],['مُودِيلُ','model'],['أَلْفَيْنِ وَعِشْرِينَ','2020'],['وَقَطَعَتْ','ve kat etti'],['سِتِّينَ','altmış'],['أَلْفَ','bin'],['كِيلُومِتْرٍ','kilometre']],m:'Evet, 2020 model, altmış bin kilometrede.',n:'Satıcı'},
+{pic:'💰',t:'كَمْ سِعْرُهَا؟ هَلْ يُمْكِنُكَ أَنْ تُخَفِّضَ السِّعْرَ قَلِيلًا؟',p:"kam si'ruhâ? hal yumkinuka an tuhaffida's-si'ra kalîlan?",w:[['كَمْ','kaç'],['سِعْرُهَا','fiyatı'],['هَلْ','mi'],['يُمْكِنُكَ','yapabilir misin'],['أَنْ تُخَفِّضَ','indirmek'],['السِّعْرَ','fiyat'],['قَلِيلًا','biraz']],m:'Fiyatı ne kadar? Biraz indirim yapabilir misin?',n:'Müşteri'},
+{pic:'🤝',t:'سِعْرُهَا عَشَرَةُ آلَافِ دِينَارٍ، وَلَكَ بِتِسْعَةِ آلَافٍ وَخَمْسِمِائَةٍ.',p:"si'ruhâ 'aşaratu âlâfi dînâr, wa laka bi-tis'ati âlâfin wa hamsimi'a.",w:[['سِعْرُهَا','fiyatı'],['عَشَرَةُ آلَافِ','on bin'],['دِينَارٍ','dinar'],['وَلَكَ','ve sana'],['بِتِسْعَةِ آلَافٍ','dokuz bine'],['وَخَمْسِمِائَةٍ','ve beş yüz']],m:'Fiyatı on bin dinar, sana dokuz bin beş yüze.',n:'Satıcı'},
+{pic:'🔧',t:'هَلْ أَسْتَطِيعُ أَنْ أُجَرِّبَهَا أَوَّلًا؟',p:"hal astatî'u an ucarribahâ awwalan?",w:[['هَلْ','mi'],['أَسْتَطِيعُ','yapabilirim'],['أَنْ أُجَرِّبَهَا','onu denemek'],['أَوَّلًا','önce']],m:'Önce deneyebilir miyim?',n:'Müşteri'},
+{pic:'🔑',t:'بِالتَّأْكِيدِ، تَفَضَّلِ الْمِفْتَاحَ. مَبْرُوكٌ مُقَدَّمًا!',p:"bi't-ta'kîd, tafaddali'l-miftâh. mabrûkun mukaddaman!",w:[['بِالتَّأْكِيدِ','elbette'],['تَفَضَّلِ','buyur'],['الْمِفْتَاحَ','anahtar'],['مَبْرُوكٌ','hayırlı olsun'],['مُقَدَّمًا','şimdiden']],m:'Elbette, buyur anahtarı. Şimdiden hayırlı olsun!',n:'Satıcı'}];
 const TESTS={
 tr:[{q:'Merhaba',o:['مرحباً','شكراً','مع السلامة']},{q:'üç',o:['٣','٥','٨']},{q:'su',o:['ماء','خبز','شاي']},{q:'Eve gidiyorum.',o:['أنا ذاهب إلى البيت','أنا في البيت','البيت جميل']},{q:'Anlamadım.',o:['لم أفهم','لا أعرف','أنا تعبان']}],
 ar:[{q:'مَرْحَبًا',o:['Merhaba','Teşekkürler','Görüşürüz']},{q:'ثَلَاثَةٌ',o:['3','5','8']},{q:'مَاءٌ',o:['su','ekmek','çay']},{q:'أَنَا ذَاهِبٌ إِلَى الْبَيْتِ',o:['Eve gidiyorum','Evdeyim','Ev güzel']},{q:'لَمْ أَفْهَمْ',o:['Anlamadım','Bilmiyorum','Yorgunum']}]};
@@ -378,14 +460,18 @@ function lessons(){
   add(0,'hr','','Harekeler 1: kısa sesliler, sükûn, şedde',HAR.map(mkHar));add(0,'hr2','','Harekeler 2: tenvin, uzatma, ة ى ء, el-',HAR2.map(mkHar))}
  add(1,'w1','التحية','Selamlaşma',W.greet.map(mkWord));add(1,'w2','الأرقام','Sayılar',W.num.map(mkWord));add(1,'w3','العائلة','Aile',W.fam.map(mkWord));
  add(1,'w4','الأكل والشرب','Yiyecek ve içecek',W.food.map(mkWord));add(1,'w5','الألوان','Renkler',W.col.map(mkWord));
+ add(1,'w6','أيام الأسبوع','Haftanın günleri',W.days.map(mkWord));add(1,'w7','الشهور','Aylar',W.months.map(mkWord));add(1,'w8','الوقت','Zaman',W.time.map(mkWord));
  const SS=t?STR:SAR;add(2,'s1','جمل يومية ١','Günlük cümleler 1',SS.slice(0,6).map(mkSent));add(2,'s2','جمل يومية ٢','Günlük cümleler 2',SS.slice(6).map(mkSent));
+ add(2,'s3','عبارات دينية يومية','Günlük dini ifadeler',(t?RTR:RAR).map(mkSent));
  add(3,'g1','الضمائر والفعل والنفي والسؤال','Zamirler, fiil, olumsuz ve soru',(t?GTR:GAR).map(mkSent));
+ add(3,'g2','الماضي والمستقبل','Geçmiş ve gelecek zaman',(t?PTR:PAR).map(mkSent));
  add(4,'d1','في السوق (محادثة)','Pazarda (diyalog)',(t?DTR:DAR).map(mkSent));
  add(4,'d2','في المطعم (محادثة)','Lokantada (diyalog)',(t?DTR2:DAR2).map(mkSent));
  add(4,'d3','في التكسي (محادثة)','Takside (diyalog)',(t?DTR3:DAR3).map(mkSent));
  add(4,'d4','التعارف (محادثة طويلة)','Tanışma (uzun diyalog)',(t?DTR4:DAR4).map(mkSent));
+ add(4,'d5','عند الطبيب (محادثة)','Doktorda (diyalog)',(t?DTR5:DAR5).map(mkSent));add(4,'d6','بالشغل: بيع سيارة (محادثة)','İşte: araba satışı (diyalog)',(t?DTR6:DAR6).map(mkSent));
  return out}
-const isOpen=(LS,i)=>i===0||!!S.done[LS[i-1].id]||!!S.done[LS[i].id];
+const isOpen=(LS,i)=>{if(i===0||S.done[LS[i-1].id]||S.done[LS[i].id]||LS[i].lv<=(S.level||0))return true;let mx=-1;LS.forEach(x=>{if(S.done[x.id]&&x.lv>mx)mx=x.lv});return LS[i].lv<mx};
 
 /* ---------- sound ---------- */
 const GEMINI_KEY='';
