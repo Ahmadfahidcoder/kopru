@@ -442,9 +442,9 @@ ar:[{q:'مَرْحَبًا',o:['Merhaba','Teşekkürler','Görüşürüz']},{q:'
 
 /* ---------- building lessons ---------- */
 const nat=()=>S.dir==='tr'?'ar':'tr';
-const mkLetterTR=x=>{const lo=x[0].split(' ')[1],i=x[2].indexOf(lo);return{pic:x[4],big:x[0],bl:'tr',pron:x[1],pl:'ar',gloss:[[x[2],x[3]]],note:L('pronL')+' '+x[5],say:x[0].split(' ')[0]+'. '+x[2],
+const mkLetterTR=x=>{const lo=x[0].split(' ')[1],i=x[2].indexOf(lo);return{mic:x[2],pic:x[4],big:x[0],bl:'tr',pron:x[1],pl:'ar',gloss:[[x[2],x[3]]],note:L('pronL')+' '+x[5],say:x[0].split(' ')[0]+'. '+x[2],
  qz:{pic:x[4],q:x[2].slice(0,i)+'_'+x[2].slice(i+1),ql:'tr',a:x[0],al:'tr',say:x[2],kind:'qLetter'}}};
-const mkLetterAR=x=>({hk:x[3],pic:x[5],big:x[0],bl:'ar',pron:x[1]+' — '+x[2],pl:'tr',gloss:[[x[3],x[4]]],note:L('pronL')+' '+x[6],say:x[0]+'، '+x[3],
+const mkLetterAR=x=>({mic:x[3],hk:x[3],pic:x[5],big:x[0],bl:'ar',pron:x[1]+' — '+x[2],pl:'tr',gloss:[[x[3],x[4]]],note:L('pronL')+' '+x[6],say:x[0]+'، '+x[3],
  qz:{pic:x[5],q:'_'+x[3].slice(1).replace(/^[ً-ْ]+/,''),ql:'ar',a:x[0],al:'ar',say:x[3],kind:'qLetter'}});
 const mkForm=f=>({pic:'',big:f[2].join('   '),bl:'ar',pron:f[1],pl:'tr',mean:f[3]?'Tek · Başta · Ortada · Sonda':'Tek · Sonda',note:f[3]?'':'Bu harf kendinden sonraki harfe bağlanmaz.',say:f[0],
  qz:{q:f[3]?f[2][2]:f[2][1],ql:'ar',a:f[1],al:'tr',say:f[0],kind:'qMean'}});
@@ -652,7 +652,7 @@ function card(it){
  ${it.mean?`<div class="mean">= ${sp(nat(),it.mean)}</div>`:''}${it.note?`<div class="note">${esc(it.note)}</div>`:''}
  <div class="acts"><button class="ib" data-act="say" data-t="${esc(it.say)}" data-l="${it.bl}">${I.spk}${esc(L('listen'))}</button>
  <button class="ib t" data-act="say" data-slow="1" data-t="${esc(it.say)}" data-l="${it.bl}">${I.slow}${esc(L('slow'))}</button>
- ${DICT?`<button class="ib r" data-act="mic" data-l="${it.bl}" data-t="${esc(it.big)}">${I.mic}${esc(L('say'))}</button>`:''}</div><div class="heard" id="heard"></div>${hkBox(it.hk||it.big)}</div>`}
+ ${DICT?`<button class="ib r" data-act="mic" data-l="${it.bl}" data-t="${esc(it.mic||it.big)}">${I.mic}${esc(L('say'))}${it.mic?` <b dir="${dl(it.bl)}">«${esc(it.mic)}»</b>`:''}</button>`:''}</div><div class="heard" id="heard"></div>${hkBox(it.hk||it.big)}</div>`}
 function nav(){const n=$('#nav');if(!S.dir||S.level==null||V.view==='welcome'||V.view==='level'||V.view==='test'){n.classList.add('hide');return}
  const cur=V.view==='chat'?1:V.view==='trans'?2:V.view==='set'?3:0,lab=L('nav');n.classList.remove('hide');
  n.innerHTML=[['home',I.book],['chat',I.chat],['trans',I.tr],['set',I.gear]].map(([v,ic],i)=>`<button data-act="go" data-v="${v}" class="${i===cur?'on':''}">${ic}<span>${esc(lab[i])}</span></button>`).join('')}
