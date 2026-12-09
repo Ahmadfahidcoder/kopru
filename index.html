@@ -12,19 +12,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE  warm, patient teacher; short clear words
    IDEA   an Iznik-tile exercise book: cobalt cover, turquoise tiles, one red seal for success
    PICTURE the lesson card itself: a big picture, the word, its sound, and the word-by-word gloss
    COLOUR cobalt #173f8a leads, turquoise #1a9e9a supports, tulip red #d7263d accent
-   TYPE   Rubik for interface and Turkish, Noto Naskh Arabic for Arabic text; LAYOUT one calm column, max 720px */
-:root{--bg:#ffffff;--ink:#14213d;--mut:#5b6782;--card:#f1f5fb;--line:#d9e2f0;--blue:#173f8a;--teal:#1a9e9a;--red:#d7263d;--gold:#e9b949;--ok:#178a52;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1322;--ink:#e9eefb;--mut:#9aa7c4;--card:#16203a;--line:#27345a;--blue:#2a5bc4;--ok:#3cc27f;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0c1322;--ink:#e9eefb;--mut:#9aa7c4;--card:#16203a;--line:#27345a;--blue:#2a5bc4;--ok:#3cc27f;color-scheme:dark}
+   TYPE   Rubik for interface and Turkish, Arial for Arabic text; LAYOUT one calm column, max 720px */
+:root{--bg:#f5f7fb;--ink:#152038;--mut:#5d6884;--card:#ffffff;--line:#e2e8f2;--blue:#2453d6;--teal:#0ea5a4;--red:#f43f5e;--gold:#fbbf24;--ok:#16a34a;--g1:#1e3a8a;--g2:#0ea5a4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--ink:#eaf0fb;--mut:#9ba8c6;--card:#141d33;--line:#25314f;--blue:#4f7dff;--ok:#34d399;--g1:#172b6b;--g2:#0b7f7e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1220;--ink:#eaf0fb;--mut:#9ba8c6;--card:#141d33;--line:#25314f;--blue:#4f7dff;--ok:#34d399;--g1:#172b6b;--g2:#0b7f7e;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
-.ar{font-family:"Noto Naskh Arabic",Rubik,serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:104px}
+html[lang=ar] body{font-family:Arial,"Noto Sans Arabic",Rubik,sans-serif}
+.ar{font-family:Arial,"Noto Sans Arabic",sans-serif}
 button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0;background:none}
 button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:720px;margin:0 auto;padding:18px max(4vw,16px)}
@@ -34,7 +35,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outlin
 </head>
 <body>
 <style>
-.top{background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'%3E%3Cpath d='M28 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 0l10 10M56 0L46 10M0 56l10-10M56 56L46 46'/%3E%3C/g%3E%3C/svg%3E");color:#fff}
+.top{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'%3E%3Cpath d='M28 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 0l10 10M56 0L46 10M0 56l10-10M56 56L46 46'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,var(--g1),var(--blue) 55%,var(--g2));color:#fff;border-radius:0 0 26px 26px}
 .top .wrap{padding-block:16px 18px}
 .brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:26px;line-height:1.1}
 .brand .ar{font-size:24px;color:#9fe6e2}
@@ -54,6 +55,26 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outlin
 h2{font-size:24px;line-height:1.2;margin:8px 0 14px}
 </style>
 <style>
+.hi{display:flex;align-items:center;gap:16px;margin-top:14px}
+.ring{flex:none;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.22) 0)}
+.ring b{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--g1);font-size:17px}
+.hi p{margin:0;font-size:15px;opacity:.92}.hi h2{margin:0 0 4px;font-size:22px;color:#fff}
+.cont{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:12px 16px;background:#fff;color:var(--g1);font-weight:700;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.lv{--c:var(--teal);background:var(--card);border-radius:22px;padding:14px;margin:16px 0;box-shadow:0 2px 0 var(--line),0 8px 24px rgba(20,32,56,.06);border-top:6px solid var(--c)}
+.lvh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:800;font-size:22px}
+.lvh b{display:block;font-size:17px;line-height:1.3}.lvh small{color:var(--mut);font-size:13px}
+.mini{height:6px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden}.mini i{display:block;height:100%;background:var(--c)}
+.lv .les{background:var(--bg);border-color:transparent}.lv .les .ic{background:var(--c)}.lv .les.done .ic{background:var(--ok)}
+.sign{position:fixed;bottom:calc(70px + env(safe-area-inset-bottom));inset-inline-end:10px;font:500 11px/1 Rubik,sans-serif;color:var(--mut);opacity:.75;z-index:4;pointer-events:none;letter-spacing:.2px}
+.chat{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.msg{max-width:88%;padding:10px 14px;border-radius:18px;line-height:1.5}
+.msg.me{align-self:flex-start;background:var(--blue);color:#fff;border-end-start-radius:6px}
+html[dir=ltr] .msg.me{align-self:flex-end}html[dir=ltr] .msg.ai{align-self:flex-start}
+.msg.ai{align-self:flex-end;background:var(--card);border:1.5px solid var(--line);border-end-end-radius:6px}
+.msg .tx{font-size:19px;font-weight:500}.msg .tl{color:var(--mut);font-size:15px;margin-top:4px}
+.msg .fx{margin-top:8px;font-size:14px;background:color-mix(in srgb,var(--gold) 18%,transparent);border-radius:10px;padding:6px 10px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.sugg button{padding:8px 14px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-size:15px}
 .lvl{margin:22px 0}
 .lvl h3{display:flex;justify-content:space-between;gap:10px;font-size:18px;margin:0 0 8px;padding-bottom:6px;border-bottom:3px solid var(--teal)}
 .lvl h3 small{color:var(--mut);font-weight:500;font-size:14px;white-space:nowrap}
@@ -66,7 +87,7 @@ h2{font-size:24px;line-height:1.2;margin:8px 0 14px}
 <style>
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 18px;text-align:center}
 .pic{font-size:88px;line-height:1.15;height:110px;display:grid;place-items:center}
-.pic.txt{font-family:"Noto Naskh Arabic",serif;font-size:72px;color:var(--teal)}
+.pic.txt{font-family:Arial,"Noto Sans Arabic",sans-serif;font-size:72px;color:var(--teal)}
 .big{font-size:clamp(30px,8vw,44px);font-weight:700;line-height:1.25;margin:6px 0 2px;overflow-wrap:anywhere}
 .big.ar{font-size:clamp(34px,9vw,50px);line-height:1.6}
 .pron{color:var(--teal);font-size:18px;font-weight:500}
@@ -96,7 +117,7 @@ h2{font-size:24px;line-height:1.2;margin:8px 0 14px}
 textarea{width:100%;min-height:110px;font:inherit;font-size:18px;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
 .trrow{display:flex;gap:10px;align-items:center;margin:10px 0}.trrow .btn{flex:1}.trrow .ghost{width:auto;flex:none}
 .box{background:var(--card);border-radius:16px;padding:14px;margin:8px 0}
-.nav{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;padding:6px max(env(safe-area-inset-left),8px) max(env(safe-area-inset-bottom),6px);z-index:5}
+.nav{position:fixed;inset:auto 0 0 0;background:var(--card);box-shadow:0 -6px 20px rgba(20,32,56,.08);border-top:2px solid var(--line);display:flex;justify-content:center;padding:6px max(env(safe-area-inset-left),8px) max(env(safe-area-inset-bottom),6px);z-index:5}
 .nav button{flex:1;max-width:200px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:var(--mut);padding:6px}
 .nav button svg{width:24px;height:24px}.nav button.on{color:var(--blue);font-weight:700}
 #toast{position:fixed;inset:auto 16px 92px 16px;max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:15px;z-index:9;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -106,6 +127,7 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:18px;padding:12px;bo
 <main id="app"><div class="top"><div class="wrap hero"><div><h1>Köprü <span class="ar">جسر</span></h1><p>عربي ⇄ Türkçe</p></div></div></div></main>
 <nav class="nav hide" id="nav"></nav>
 <div id="toast" role="status"></div>
+<div class="sign" dir="ltr">© Ahmad Fahid</div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -127,7 +149,8 @@ soon:'دروس هذا المستوى رح تنضاف قريباً',aiIntro:'اخ
 prev:'السابق',next:'التالي',listen:'استمع',slow:'ببطء',say:'انطقها أنت',startQ:'ابدأ الاختبار',
 qLetter:'شو الحرف الناقص؟',qMean:'شو معناها؟',right:'أحسنت!',wrong:'الجواب الصح:',finish:'شوف النتيجة',
 pass:'نجحت! انفتح الدرس اللي بعده',fail:'لازم ٧٠٪ عشان تنجح. راجع الدرس وجرّب مرة ثانية',retry:'أعد الاختبار',review:'راجع الدرس',toHome:'رجوع للدروس',
-nav:['الدروس','المترجم','الإعدادات'],
+nav:['الدروس','المحادثة','المترجم','الإعدادات'],hello:'أهلاً فيك!',cont:'كمّل:',allDone:'خلّصت كل الدروس! جرّب المستوى ٥',doneOf:'دروس خلصت',
+chatT:'احكي مع المعلّم الذكي',chatH:'اكتب بالعربي أو بالتركي عن أي موضوع، والمعلّم بيرد عليك بالتركي مع الترجمة، وبيصحّح أخطاءك.',chatPh:'اكتب رسالتك…',send:'إرسال',fix:'التصحيح:',newChat:'محادثة جديدة',sugg:['عرّفني على حالك','بدي أحكي عن الأكل','كيف بطلب تكسي؟','احكيلي عن إسطنبول'],
 trT:'ترجمة حرفية كلمة بكلمة',trPh:'اكتب جملة بالتركي…',trPh2:'اكتب جملة بالعربي…',trGo:'ترجم',swap:'اعكس',lit:'الترجمة الحرفية',meaning:'المعنى',
 wait:'عم ترجم…',ai:'ترجمة بالذكاء الاصطناعي، ممكن يكون فيها غلط بسيط.',dicNote:'الترجمة من قاموس التطبيق (؟ = كلمة مش موجودة فيه).',gt:'افتح الجملة كاملة في ترجمة Google',
 pronL:'تُلفظ:',heard:'سمعتك تقول:',good:'نطق ممتاز!',close:'قريب، جرّب مرة ثانية',
@@ -143,7 +166,8 @@ soon:'Bu seviyenin dersleri yakında eklenecek',aiIntro:'Bir konu seç; yapay ze
 prev:'Önceki',next:'Sonraki',listen:'Dinle',slow:'Yavaş',say:'Sen söyle',startQ:'Teste başla',
 qLetter:'Eksik harf hangisi?',qMean:'Anlamı ne?',right:'Aferin!',wrong:'Doğru cevap:',finish:'Sonucu gör',
 pass:'Geçtin! Sonraki ders açıldı',fail:'Geçmek için %70 gerekiyor. Dersi tekrar et ve yeniden dene',retry:'Testi tekrarla',review:'Dersi tekrar et',toHome:'Derslere dön',
-nav:['Dersler','Çevirmen','Ayarlar'],
+nav:['Dersler','Sohbet','Çevirmen','Ayarlar'],hello:'Hoş geldin!',cont:'Devam et:',allDone:'Tüm dersleri bitirdin! Seviye 5’i dene',doneOf:'ders bitti',
+chatT:'Yapay zekâ öğretmenle konuş',chatH:'Herhangi bir konuda Türkçe ya da Arapça yaz; öğretmen Arapça cevap verir, çevirisini gösterir ve hatalarını düzeltir.',chatPh:'Mesajını yaz…',send:'Gönder',fix:'Düzeltme:',newChat:'Yeni sohbet',sugg:['Kendini tanıt','Yemekten konuşalım','Taksi nasıl çağrılır?','Bana Mekke’yi anlat'],
 trT:'Kelime kelime çeviri',trPh:'Türkçe bir cümle yaz…',trPh2:'Arapça bir cümle yaz…',trGo:'Çevir',swap:'Ters çevir',lit:'Kelime kelime',meaning:'Anlamı',
 wait:'Çevriliyor…',ai:'Yapay zekâ çevirisi; küçük hatalar olabilir.',dicNote:'Uygulama sözlüğünden (? = sözlükte yok).',gt:'Cümlenin tamamını Google Çeviri’de aç',
 pronL:'Okunuşu:',heard:'Duyduğum:',good:'Harika telaffuz!',close:'Yakın, tekrar dene',
@@ -336,15 +360,20 @@ slow:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4
 mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
 book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>',
 tr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h9M8.5 4v2M6 6c0 4 3 7 6 8M11 6c-1 4-4 7-7 8"/><path d="M13 20l4-9 4 9M14.5 17h5"/></svg>',
+chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></svg>',
 gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
 ok:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>',
 lock:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
 play:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'};
 
 /* ---------- views ---------- */
-function header(){const LS=lessons(),d=LS.filter(x=>S.done[x.id]).length;
- return `<div class="top"><div class="wrap"><div class="brand"><span>Köprü</span><span class="ar">جسر</span></div><div class="sub">${esc(L('tag'))}</div>
- <div class="prog" role="progressbar" aria-valuenow="${d}" aria-valuemax="${LS.length}"><i style="width:${Math.round(d/LS.length*100)}%"></i></div></div></div>`}
+function header(big){const LS=lessons(),d=LS.filter(x=>S.done[x.id]).length,pct=Math.round(d/LS.length*100);
+ let extra=`<div class="prog" role="progressbar" aria-valuenow="${d}" aria-valuemax="${LS.length}"><i style="width:${pct}%"></i></div>`;
+ if(big){const nx=LS.findIndex((x,i)=>!S.done[x.id]&&isOpen(LS,i));
+  extra=`<div class="hi"><div class="ring" style="--p:${pct}"><b>${pct}%</b></div><div><h2>${esc(L('hello'))}</h2><p>${d} / ${LS.length} ${esc(L('doneOf'))}</p></div></div>
+  ${nx>=0?`<button class="cont" data-act="les" data-v="${nx}">${I.play}${esc(L('cont'))} ${esc(LS[nx].name)}</button>`:`<p style="margin:12px 0 0">${esc(L('allDone'))}</p>`}`}
+ return `<div class="top"><div class="wrap"><div class="brand"><span>Köprü</span><span class="ar">جسر</span></div><div class="sub">${esc(L('tag'))}</div>${extra}</div></div>`}
+const LC=['#f97316','#eab308','#22c55e','#0ea5a4','#3b82f6','#a855f7'];
 const views={
 welcome(){return `<div class="top"><div class="wrap hero"><div><h1>Köprü <span class="ar">جسر</span></h1><p>عربي ⇄ Türkçe</p></div></div></div>
  <div class="wrap"><button class="choice" data-act="dir" data-v="tr" dir="rtl" lang="ar"><b class="ar">أنا عربي</b>بدي أتعلّم اللغة التركية (المحكية)</button>
@@ -354,9 +383,9 @@ level(){return header()+`<div class="wrap"><h2>${esc(L('lvQ'))}</h2>${L('lvO').m
 test(){const q=V.test,it=TESTS[S.dir][q.i];if(!q.opts)q.opts=shuf(it.o.map((o,j)=>[o,j]));
  return header()+`<div class="wrap"><div class="qbar"><i style="width:${q.i/5*100}%"></i></div><p class="mut">${esc(L('testQ'))} (${q.i+1}/5)</p>
  <div class="card"><div class="big">${sp(S.dir,it.q)}</div></div>${q.opts.map(([o,j])=>`<button class="opt ${nat()==='ar'?'ar':''}" data-act="tans" data-v="${j}">${sp(nat(),o)}</button>`).join('')}</div>`},
-home(){const LS=lessons(),names=L('levels');let h=header()+'<div class="wrap">';
- for(let lv=0;lv<6;lv++){const ls=LS.map((x,i)=>[x,i]).filter(([x])=>x.lv===lv);const dn=ls.filter(([x])=>S.done[x.id]).length;
-  h+=`<section class="lvl"><h3><span>${esc(names[lv])}</span><small>${ls.length?dn+' '+esc(L('of'))+' '+ls.length:''}</small></h3>`;
+home(){const LS=lessons(),names=L('levels');let h=header(1)+'<div class="wrap">';
+ for(let lv=0;lv<6;lv++){const ls=LS.map((x,i)=>[x,i]).filter(([x])=>x.lv===lv);const dn=ls.filter(([x])=>S.done[x.id]).length;const nm=names[lv].split(' · ');
+  h+=`<section class="lv" style="--c:${LC[lv]}"><div class="lvh"><span class="num">${lv}</span><div style="flex:1"><b>${esc(nm[1]||nm[0])}</b><small>${esc(nm[0])}${ls.length?' · '+dn+' '+esc(L('of'))+' '+ls.length:''}</small>${ls.length?`<div class="mini"><i style="width:${Math.round(dn/ls.length*100)}%"></i></div>`:''}</div></div>`;
   if(!ls.length&&lv===5)h+=aiBox();else if(!ls.length)h+=`<div class="soon">${esc(L('soon'))}</div>`;
   for(const [x,i] of ls){const o=isOpen(LS,i),d=S.done[x.id];
    h+=`<button class="les ${d?'done':o?'':'lock'}" data-act="les" data-v="${i}" ${o?'':'aria-disabled="true"'}><span class="ic">${d?I.ok:o?I.play:I.lock}</span><span>${esc(x.name)}</span><em>${x.items.length} · ${esc(d?L('done'):o?L('open'):L('lock'))}</em></button>`}
@@ -385,6 +414,17 @@ trans(){const src=V.tsrc||S.dir,dst=src==='tr'?'ar':'tr';V.tsrc=src;
  <textarea id="tin" lang="${src}" dir="${dl(src)}" class="${src==='ar'?'ar':''}" placeholder="${esc(src==='tr'?L('trPh'):L('trPh2'))}">${esc(V.tin||'')}</textarea>
  <div class="trrow"><button class="btn" data-act="tgo">${esc(L('trGo'))}</button><button class="ghost" data-act="tswap">⇄ ${esc(L('swap'))}</button>
  <button class="ib t" data-act="tsay">${I.spk}</button></div><div id="tout"></div></div>`},
+chat(){const C=V.chat||(V.chat=loadChat());
+ const msgs=C.map(m=>m.me?`<div class="msg me">${esc(m.t)}</div>`:`<div class="msg ai"><div class="tx ${S.dir==='ar'?'ar':''}" lang="${S.dir}" dir="${dl(S.dir)}">${esc(m.t)}</div>
+  ${m.g&&m.g.length?`<div class="gloss" dir="${dl(S.dir)}" style="justify-content:flex-start">${m.g.map(([w,x])=>`<div class="chip"><b lang="${S.dir}" class="${S.dir==='ar'?'ar':''}">${esc(w)}</b><span>${esc(x)}</span></div>`).join('')}</div>`:''}
+  <div class="tl">${esc(m.tr||'')}</div>${m.fx?`<div class="fx"><b>${esc(L('fix'))}</b> ${sp(S.dir,m.fx)}${m.ex?'<br>'+esc(m.ex):''}</div>`:''}
+  <div class="acts" style="justify-content:flex-start;margin-top:8px"><button class="ib t" data-act="say" data-t="${esc(m.t)}" data-l="${S.dir}">${I.spk}${esc(L('listen'))}</button><button class="ib" data-act="say" data-slow="1" data-t="${esc(m.t)}" data-l="${S.dir}">${I.slow}${esc(L('slow'))}</button></div></div>`).join('');
+ return header()+`<div class="wrap"><h2>${esc(L('chatT'))}</h2>${SAMPLE?`<p class="mut">${esc(L('chatH'))}</p>
+ ${C.length?'':`<div class="sugg">${L('sugg').map(x=>`<button data-act="csug" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
+ <div class="chat" id="chat">${msgs}</div><p id="cst" class="mut"></p>
+ <textarea id="cin" style="min-height:70px" placeholder="${esc(L('chatPh'))}"></textarea>
+ <div class="trrow"><button class="btn" data-act="csend">${esc(L('send'))}</button>${DICT?`<button class="ib r" data-act="cmic">${I.mic}</button>`:''}${C.length?`<button class="ghost" data-act="cnew">${esc(L('newChat'))}</button>`:''}</div>`
+ :`<div class="soon">${esc(L('aiNo'))}</div>`}</div>`},
 set(){return header()+`<div class="wrap set"><h2>${esc(L('setT'))}</h2>
  <button class="choice" data-act="chdir"><b>${esc(L('chDir'))}</b></button><button class="choice" data-act="chlv"><b>${esc(L('chLv'))}</b></button>
  <button class="choice" data-act="reset" style="border-color:var(--red)"><b>${esc(L('reset'))}</b></button>
@@ -401,8 +441,8 @@ function card(it){
  <button class="ib t" data-act="say" data-slow="1" data-t="${esc(it.say)}" data-l="${it.bl}">${I.slow}${esc(L('slow'))}</button>
  ${DICT?`<button class="ib r" data-act="mic" data-l="${it.bl}" data-t="${esc(it.big)}">${I.mic}${esc(L('say'))}</button>`:''}</div><div class="heard" id="heard"></div></div>`}
 function nav(){const n=$('#nav');if(!S.dir||S.level==null||V.view==='welcome'||V.view==='level'||V.view==='test'){n.classList.add('hide');return}
- const cur=V.view==='trans'?1:V.view==='set'?2:0,lab=L('nav');n.classList.remove('hide');
- n.innerHTML=[['home',I.book],['trans',I.tr],['set',I.gear]].map(([v,ic],i)=>`<button data-act="go" data-v="${v}" class="${i===cur?'on':''}">${ic}<span>${esc(lab[i])}</span></button>`).join('')}
+ const cur=V.view==='chat'?1:V.view==='trans'?2:V.view==='set'?3:0,lab=L('nav');n.classList.remove('hide');
+ n.innerHTML=[['home',I.book],['chat',I.chat],['trans',I.tr],['set',I.gear]].map(([v,ic],i)=>`<button data-act="go" data-v="${v}" class="${i===cur?'on':''}">${ic}<span>${esc(lab[i])}</span></button>`).join('')}
 function render(){const r=document.documentElement;r.lang=S.dir?ui():'ar';r.dir=S.dir?dl(ui()):'rtl';
  $('#app').innerHTML=views[V.view]();nav();window.scrollTo(0,0)}
 
@@ -458,6 +498,25 @@ async function aiLesson(topic,btn){
   V={view:'lesson',ai:{name:topic,items},i:0};render()}
  catch(e){const s2=$('#aist');if(s2)s2.textContent=e&&e.msg?e.msg:L('aiErr')}
  finally{aiBusy=false}}
+function loadChat(){try{return JSON.parse(localStorage.getItem('kopru.chat.'+S.dir)||'[]')}catch(e){return[]}}
+function saveChat(){try{localStorage.setItem('kopru.chat.'+S.dir,JSON.stringify(V.chat.slice(-40)))}catch(e){}}
+let chatBusy=false;
+async function chatSend(text){
+ text=(text||'').trim();if(!text||!SAMPLE||chatBusy)return;chatBusy=true;
+ V.chat=V.chat||loadChat();V.chat.push({me:1,t:text});saveChat();render();const st=$('#cst');if(st)st.textContent='…';
+ const t=S.dir==='tr',lang=t?'everyday spoken Turkish':'Modern Standard Arabic (Fusha) with full harakat',nl=t?'Arabic':'Turkish';
+ const hist=V.chat.slice(-12).map(m=>(m.me?'Learner: ':'Tutor: ')+m.t).join('\n');
+ const prompt=`You are "Köprü", a warm, patient ${t?'Turkish':'Arabic'} tutor chatting with a native ${nl} speaker who is learning ${t?'Turkish':'Arabic'} (level ${S.level??0} on a 0-5 scale). The learner may write in ${nl} or ${t?'Turkish':'Arabic'} and may talk or ask about ANY topic. Reply in ${lang}, naturally, 1-3 short sentences fitted to the level, answering what they said or asked and usually ending with a simple question to keep the conversation going. Also give: "translation" = ${nl} translation of your reply; "gloss" = literal word-by-word breakdown of your reply as [[word, literal ${nl} meaning]]; if the learner's LAST message was written in ${t?'Turkish':'Arabic'} and has mistakes, "correction" = the corrected sentence and "explain" = a very short ${nl} explanation, otherwise both empty strings.
+Conversation so far:
+${hist}
+Reply with JSON only: {"reply":"","translation":"","gloss":[["",""]],"correction":"","explain":""}`;
+ try{const r=await SAMPLE(prompt);const s=r.text,j=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1));
+  V.chat.push({t:String(j.reply||''),tr:String(j.translation||''),g:Array.isArray(j.gloss)?j.gloss.filter(Array.isArray).map(p=>[String(p[0]??''),String(p[1]??'')]):[],fx:String(j.correction||''),ex:String(j.explain||'')});saveChat();
+  chatBusy=false;if(V.view==='chat'){render();const c=$('#chat');if(c&&c.lastElementChild)c.lastElementChild.scrollIntoView({block:'start'})}}
+ catch(e){chatBusy=false;const s2=$('#cst');if(s2)s2.textContent=e&&e.msg?e.msg:L('aiErr')}}
+function chatMic(btn){if(!SR){toast(L('noMic'));return}if(REC){try{REC.stop()}catch(e){}return}
+ try{REC=new SR();REC.lang=S.dir==='tr'?'tr-TR':'ar-SA';REC.interimResults=false;REC.onresult=e=>{const i=$('#cin');if(i)i.value=(i.value+' '+Array.from(e.results).map(r=>r[0].transcript).join(' ')).trim()};
+  REC.onend=()=>{REC=null;btn.classList.remove('on')};REC.onerror=()=>{};REC.start();btn.classList.add('on')}catch(e){REC=null;toast(L('noMic'))}}
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,v=b.dataset.v;
  if(a==='dir'){S.dir=v;S.level=null;S.done={};save();V={view:'level'};render()}
@@ -476,7 +535,11 @@ document.addEventListener('click',e=>{
  else if(a==='qnext'){const Q=V.q;if(Q.i<Q.list.length-1){Q.i++;mkOpts();render()}else{const pct=Math.round(Q.score/Q.list.length*100);if(pct>=70&&!V.ai){S.done[lessons()[V.les].id]=true;save()}V.r={pct,score:Q.score,n:Q.list.length};V.view='result';render()}}
  else if(a==='review'){V.view='lesson';V.i=0;render()}
  else if(a==='home'||(a==='go'&&v==='home')){V={view:'home'};render()}
- else if(a==='go'){V={view:v,tsrc:S.dir};render()}
+ else if(a==='go'){V={view:v,tsrc:S.dir};render();if(v==='chat'){const c=$('#chat');if(c&&c.lastElementChild)c.lastElementChild.scrollIntoView({block:'start'})}}
+ else if(a==='csend'){const i=$('#cin');chatSend(i&&i.value)}
+ else if(a==='csug')chatSend(b.dataset.t)
+ else if(a==='cnew'){V.chat=[];saveChat();render()}
+ else if(a==='cmic')chatMic(b)
  else if(a==='tgo')translate()
  else if(a==='tswap'){V.tin=$('#tin').value;V.tsrc=V.tsrc==='tr'?'ar':'tr';render()}
  else if(a==='tsay'){const t=$('#tin').value.trim();if(t)speak(t,V.tsrc)}
