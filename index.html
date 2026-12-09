@@ -133,7 +133,7 @@ wait:'عم ترجم…',ai:'ترجمة بالذكاء الاصطناعي، مم�
 pronL:'تُلفظ:',heard:'سمعتك تقول:',good:'نطق ممتاز!',close:'قريب، جرّب مرة ثانية',
 noVoice:'جهازك ما فيه صوت تركي. من إعدادات الجوال ← تحويل النص إلى كلام ← نزّل اللغة التركية.',
 setT:'الإعدادات',chDir:'غيّر اللغة',chLv:'أعد سؤال المستوى',reset:'امسح كل التقدّم',sure:'متأكد؟ اضغط مرة ثانية للمسح',cleared:'انمسح التقدّم',
-keyT:'مفتاح الذكاء الاصطناعي (Gemini)',keyH:'مجاني من aistudio.google.com — بينحفظ على هالجهاز بس.',keySave:'احفظ المفتاح',keyOk:'انحفظ المفتاح',keyBuilt:'التطبيق فيه مفتاح جاهز، ما بتحتاج تحط شي.',noMic:'المايكروفون مش مدعوم بهالمتصفح. جرّب Chrome.',instI:'على الآيفون: افتح الرابط من Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية».',inst:'تثبيت التطبيق',instA:'على الأندرويد: افتح الرابط من Chrome ← القائمة ⋮ ← «إضافة إلى الشاشة الرئيسية».',instP:'على الكمبيوتر: افتح الرابط من Chrome أو Edge ← زر التثبيت جنب العنوان، أو القائمة ← «تثبيت».',
+quota:'خلصت الحصة المجانية لليوم. بترجع تشتغل بكرا تلقائياً، وبالوقت هذا بيشتغل قاموس التطبيق.',keyBad:'المفتاح مش صحيح. انسخه من جديد وحطه بالإعدادات.',keyT:'مفتاح الذكاء الاصطناعي (Gemini)',keyH:'مجاني من aistudio.google.com — بينحفظ على هالجهاز بس.',keySave:'احفظ المفتاح',keyOk:'انحفظ المفتاح',keyBuilt:'التطبيق فيه مفتاح جاهز، ما بتحتاج تحط شي.',noMic:'المايكروفون مش مدعوم بهالمتصفح. جرّب Chrome.',instI:'على الآيفون: افتح الرابط من Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية».',inst:'تثبيت التطبيق',instA:'على الأندرويد: افتح الرابط من Chrome ← القائمة ⋮ ← «إضافة إلى الشاشة الرئيسية».',instP:'على الكمبيوتر: افتح الرابط من Chrome أو Edge ← زر التثبيت جنب العنوان، أو القائمة ← «تثبيت».',
 start:'خلّينا نبلّش'},
 tr:{tag:'Adım adım Fasih Arapça öğren',lvQ:'Arapça seviyen nedir?',
 lvO:[['Sıfırdan','Hiç bilmiyorum'],['Biraz','Harfleri ve birkaç kelimeyi biliyorum'],['Kısa cümleler','Anlıyorum ama konuşamıyorum'],['Biraz konuşuyorum','Kendimi geliştirmek istiyorum']],
@@ -149,7 +149,7 @@ wait:'Çevriliyor…',ai:'Yapay zekâ çevirisi; küçük hatalar olabilir.',dic
 pronL:'Okunuşu:',heard:'Duyduğum:',good:'Harika telaffuz!',close:'Yakın, tekrar dene',
 noVoice:'Cihazında Arapça ses yok. Ayarlar → Metin okuma → Arapça dil paketini indir.',
 setT:'Ayarlar',chDir:'Dili değiştir',chLv:'Seviye sorusunu tekrarla',reset:'Tüm ilerlemeyi sıfırla',sure:'Emin misin? Silmek için tekrar bas',cleared:'İlerleme silindi',
-keyT:'Yapay zekâ anahtarı (Gemini)',keyH:'aistudio.google.com’dan ücretsiz — yalnızca bu cihazda saklanır.',keySave:'Anahtarı kaydet',keyOk:'Anahtar kaydedildi',keyBuilt:'Uygulamada hazır bir anahtar var, bir şey girmene gerek yok.',noMic:'Bu tarayıcı mikrofonu desteklemiyor. Chrome’u dene.',instI:'iPhone: bağlantıyı Safari’de aç → Paylaş düğmesi → «Ana Ekrana Ekle».',inst:'Uygulamayı yükle',instA:'Android: bağlantıyı Chrome’da aç → menü ⋮ → «Ana ekrana ekle».',instP:'Bilgisayar: bağlantıyı Chrome ya da Edge’de aç → adres çubuğundaki yükle düğmesi veya menü → «Yükle».',
+quota:'Bugünkü ücretsiz kota doldu. Yarın kendiliğinden çalışır; bu arada uygulama sözlüğü kullanılır.',keyBad:'Anahtar geçersiz. Yeniden kopyalayıp Ayarlar’a yapıştır.',keyT:'Yapay zekâ anahtarı (Gemini)',keyH:'aistudio.google.com’dan ücretsiz — yalnızca bu cihazda saklanır.',keySave:'Anahtarı kaydet',keyOk:'Anahtar kaydedildi',keyBuilt:'Uygulamada hazır bir anahtar var, bir şey girmene gerek yok.',noMic:'Bu tarayıcı mikrofonu desteklemiyor. Chrome’u dene.',instI:'iPhone: bağlantıyı Safari’de aç → Paylaş düğmesi → «Ana Ekrana Ekle».',inst:'Uygulamayı yükle',instA:'Android: bağlantıyı Chrome’da aç → menü ⋮ → «Ana ekrana ekle».',instP:'Bilgisayar: bağlantıyı Chrome ya da Edge’de aç → adres çubuğundaki yükle düğmesi veya menü → «Yükle».',
 start:'Hadi başlayalım'}};
 const ui=()=>S.dir==='ar'?'tr':'ar';
 const L=k=>T[ui()][k];
@@ -292,15 +292,27 @@ const GEMINI_KEY='';
 let VOICES=[],CTTS=null,SAMPLE=null;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const DICT=!!SR;
 const aiKey=()=>(S.key||GEMINI_KEY||'').trim();
+const MODELS=['gemini-flash-lite-latest','gemini-flash-latest','gemini-2.5-flash-lite','gemini-2.5-flash','gemini-2.0-flash'];
+let CACHE={};try{CACHE=JSON.parse(localStorage.getItem('kopru.cache')||'{}')||{}}catch(e){}
+const hsh=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return 'k'+h};
 async function gemini(prompt){
- const key=aiKey();if(!key)throw{msg:'no key'};let last='';
- for(const m of ['gemini-flash-latest','gemini-2.5-flash','gemini-2.0-flash']){
+ const ck=hsh(prompt);if(CACHE[ck])return CACHE[ck];
+ const t=await gemini0(prompt);
+ try{CACHE[ck]=t;const ks=Object.keys(CACHE);if(ks.length>300)delete CACHE[ks[0]];localStorage.setItem('kopru.cache',JSON.stringify(CACHE))}catch(e){}
+ return t}
+async function gemini0(prompt){
+ const key=aiKey();if(!key)throw{msg:'no key'};let last='',quota=0;
+ let order=MODELS.slice();try{const g=localStorage.getItem('kopru.model');if(g)order=[g,...order.filter(x=>x!==g)]}catch(e){}
+ for(const m of order){
   let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:.4}})})}catch(e){throw{msg:'network'}}
   const j=await r.json().catch(()=>({}));
-  if(r.ok){const t=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('');if(t)return t;last='empty';continue}
-  last=j.error?.message||('HTTP '+r.status);if(r.status===404||r.status===400&&/model/i.test(last))continue;throw{msg:last}}
- throw{msg:last}}
+  if(r.ok){const t=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('');if(t){try{localStorage.setItem('kopru.model',m)}catch(e){}return t}last='empty';continue}
+  last=j.error?.message||('HTTP '+r.status);
+  if(r.status===429){quota++;continue}
+  if(r.status===404||r.status===400&&/model/i.test(last)||r.status>=500)continue;
+  if(r.status===400||r.status===401||r.status===403)throw{msg:L('keyBad')};throw{msg:last.slice(0,120)}}
+ throw{msg:quota?L('quota'):last.slice(0,120)}}
 const refreshAI=()=>{SAMPLE=aiKey()?async p=>({text:await gemini(p)}):null};
 const loadV=()=>{try{VOICES=speechSynthesis.getVoices()||[]}catch(e){}};
 if('speechSynthesis' in window){loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}}
@@ -409,7 +421,7 @@ async function translate(){
   try{const S1=src==='tr'?'Turkish (often colloquial everyday Turkish)':'Modern Standard Arabic',D1=dst==='tr'?'Turkish':'Arabic';
    const r=await SAMPLE(`You help a language learner. Translate this ${S1} text into ${D1}. First give a strictly literal word-by-word gloss in ${D1}, in source order (for Turkish words with suffixes you may split them like "gel-iyor-um"). Then give the natural full translation in ${D1}. Finally, if the text has idioms, slang, religious, legal, business or other difficult terms, explain each briefly in ${D1} (empty array if none). Reply with JSON only, no extra text: {"words":[{"w":"source word","m":"literal meaning"}],"meaning":"natural translation","notes":[{"term":"term","explain":"short explanation"}]}\nText: """${txt}"""`,{modelTier:'quick'});
    const s=r.text,j=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1));
-   show((j.words||[]).map(x=>[String(x.w),String(x.m)]),String(j.meaning||''),true,(j.notes||[]).map(x=>[String(x.term),String(x.explain)]));return}catch(e){toast(L('aiErr')+(e&&e.msg?' ('+e.msg+')':''))}}
+   show((j.words||[]).map(x=>[String(x.w),String(x.m)]),String(j.meaning||''),true,(j.notes||[]).map(x=>[String(x.term),String(x.explain)]));return}catch(e){toast(e&&e.msg?e.msg:L('aiErr'))}}
  const D=dict(src);show(txt.split(/\s+/).map(w=>[w,D[norm(w)]||'?']),'',false)}
 function dict(src){const d={},put=(k,v)=>{k=norm(k);if(k&&!d[k])d[k]=v};
  const tw=src==='tr';
@@ -444,7 +456,7 @@ async function aiLesson(topic,btn){
    note:x.example?L('ex')+' '+String(x.example)+' — '+String(x.exampleMeaning||''):'',say:String(x.term),qz:{pic:String(x.emoji||'').slice(0,8),q:String(x.term),ql:bl,a:String(x.meaning),al:n,say:String(x.term),kind:'qMean'}}});
   if(items.length<4)throw 0;
   V={view:'lesson',ai:{name:topic,items},i:0};render()}
- catch(e){const s2=$('#aist');if(s2)s2.textContent=L('aiErr')+(e&&e.msg?' ('+e.msg+')':'')}
+ catch(e){const s2=$('#aist');if(s2)s2.textContent=e&&e.msg?e.msg:L('aiErr')}
  finally{aiBusy=false}}
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,v=b.dataset.v;
