@@ -522,13 +522,22 @@ async function aiVoice(text,slow){
  for(let i=0;i<n;i++){let v=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(v>=32768)v-=65536;ch[i]=v/32768}
  return new Promise(res=>{try{if(CUR)CUR.stop()}catch(e){}const src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);src.onended=res;CUR=src;src.start()})}
 function devSpeak(text,lang,slow){return new Promise(res=>{
- const ar=(String(text).match(/[\u0600-\u06FF]/g)||[]).length,la=(String(text).match(/[A-Za-zÇĞİÖŞÜçğıöşü]/g)||[]).length;
+ const ar=(String(text).match(/[؀-ۿ]/g)||[]).length,la=(String(text).match(/[A-Za-zÇĞİÖŞÜçğıöşü]/g)||[]).length;
  const code=ar>la?'ar':la>ar?'tr':(lang==='tr'?'tr':'ar');loadV();
- if(!('speechSynthesis' in window)){toast(L(IOS?'noVoiceIOS':'noVoice'),9000);res();return}
+ const noV=()=>toast(L(IOS?'noVoiceIOS':'noVoice'),9000);
+ if(!('speechSynthesis' in window)){noV();res();return}
  const v=VOICES.find(x=>(x.lang||'').toLowerCase().replace('_','-').startsWith(code));
- try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else{u.lang=code==='tr'?'tr-TR':'ar-SA';if(VOICES.length)toast(L(IOS?'noVoiceIOS':'noVoice'),9000)}
-  u.rate=Math.max(.3,Math.min(2,(S.rate||.9)*(slow?.6:1)));u.onend=res;u.onerror=e=>{if(e&&e.error&&e.error!=='interrupted'&&e.error!=='canceled')toast(L('voiceErr')+' ('+e.error+')');res()};
-  try{speechSynthesis.resume()}catch(e){}setTimeout(()=>speechSynthesis.speak(u),60)}catch(e){toast(L('voiceErr'));res()}})}
+ try{
+  if(!IOS&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();
+  if(IOS&&speechSynthesis.speaking)speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang=code==='tr'?'tr-TR':'ar-SA';if(v){u.voice=v;u.lang=v.lang}
+  u.rate=Math.max(.3,Math.min(2,(S.rate||.9)*(slow?.6:1)));let started=false;
+  u.onstart=()=>{started=true};u.onend=()=>{started=true;res()};
+  u.onerror=e=>{const er=e&&e.error;if(er==='interrupted'||er==='canceled'){res();return}if(er==='language-unavailable'||er==='voice-unavailable')noV();else toast(L('voiceErr')+(er?' ('+er+')':''));res()};
+  try{speechSynthesis.resume()}catch(e){}
+  speechSynthesis.speak(u);
+  setTimeout(()=>{if(!started&&!v&&VOICES.length)noV()},2500);
+ }catch(e){toast(L('voiceErr'));res()}})}
 function speak(text,lang,slow){
  return devSpeak(text,lang,slow)}
 let playing=false;
